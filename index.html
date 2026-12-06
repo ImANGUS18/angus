@@ -495,9 +495,8 @@ html.tt,html.tt *:not(.ic){transition:background-color .4s,color .4s,border-colo
 <a class="btn red float" href="https://discord.com/users/1400581855006429358" target="_blank" rel="noopener noreferrer">Discord</a>
 
 <script>
-/* URL of your own endpoint (for example a Cloudflare Worker) that receives the JSON and forwards it to Discord.
-   Never put a Discord webhook URL here: anyone can read it. Leave empty to use the Discord fallback. */
-const FORM_ENDPOINT="";
+
+const FORM_ENDPOINT="/api/contact";
 const DISCORD_URL="https://discord.com/users/1400581855006429358";
 const $=s=>document.querySelector(s);
 $("#year").textContent=new Date().getFullYear();
