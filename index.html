@@ -234,7 +234,7 @@ html.tt,html.tt *:not(.ic){transition:background-color .4s,color .4s,border-colo
 @keyframes ring{from{transform:scale(1);opacity:.8}to{transform:scale(1.9);opacity:0}}
 @keyframes ping{from{transform:scale(1);opacity:.9}to{transform:scale(2.4);opacity:0}}
 @keyframes drift{to{background-position:30px 30px}}
-@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes mq{to{transform:translateX(calc(var(--w,50%)*-1))}}
 @keyframes blink{50%{opacity:0}}
 @keyframes pop{from{opacity:0;transform:scale(.6) translateY(20px)}}
 @keyframes msgin{from{opacity:0;transform:translateY(-6px)}}
@@ -249,7 +249,7 @@ html.tt,html.tt *:not(.ic){transition:background-color .4s,color .4s,border-colo
 .anim .hud div:nth-child(3){animation-delay:1.2s}
 .anim .live i::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--ok);animation:ping 2s ease-out infinite}
 .anim .play::before{content:"";position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border:2px solid var(--accent);animation:ring 2.4s ease-out infinite;pointer-events:none}
-.anim .track{animation:mq 36s linear infinite}
+.anim .track{animation:mq var(--dur,36s) linear infinite}
 .anim .track ul+ul{display:flex}
 .anim .marq{overflow:hidden}
 .anim .marq:hover .track{animation-play-state:paused}
@@ -547,6 +547,20 @@ th.addEventListener("click",()=>{root.classList.add("tt");setTimeout(()=>root.cl
 const prog=$("#prog"),hd=$("header");let tick=false;
 const onScroll=()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{const m=root.scrollHeight-innerHeight;prog.style.transform="scaleX("+(m>0?Math.min(scrollY/m,1):0)+")";hd.classList.toggle("sc",scrollY>20);tick=false})};
 addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+/* tools strip: clone the list until it always covers the screen, so the loop never shows a gap */
+if(root.classList.contains("anim")){
+  const track=$(".track"),first=track.querySelector("ul");
+  const build=()=>{
+    track.querySelectorAll("ul+ul").forEach(u=>u.remove());
+    const w=first.getBoundingClientRect().width;if(!w)return;
+    for(let total=w;total<innerWidth+w;total+=w){const c=first.cloneNode(true);c.setAttribute("aria-hidden","true");track.appendChild(c)}
+    track.style.setProperty("--w",w+"px");track.style.setProperty("--dur",(w/55)+"s");
+  };
+  build();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(build);
+  let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(build,200)});
+}
 
 if(!("IntersectionObserver" in window))return;
 
