@@ -108,7 +108,7 @@ nav a.act::after,nav a:hover::after{transform:scaleX(1)}
 .codewrap{display:grid;gap:32px;align-items:start}
 @media(min-width:900px){.codewrap{grid-template-columns:1fr 1.25fr;gap:56px}}
 .codewrap p{color:var(--muted);margin:14px 0 0}
-pre{margin:0;padding:20px;background:#0f131b;color:#d7dcea;border:1px solid var(--line);overflow-x:auto;font:.86rem/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;tab-size:4}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:20px;background:#0f131b;color:#d7dcea;border:1px solid var(--line);overflow-x:auto;font:.86rem/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;tab-size:4}
 pre .k{color:#ff8b90}pre .c{color:#7d879b}
 
 /* reviews */
@@ -204,7 +204,7 @@ html.tt,html.tt *:not(.ic){transition:background-color .4s,color .4s,border-colo
 .anim .row.on .video{clip-path:inset(0)}
 @media(min-width:900px){.anim .row:nth-of-type(even) .video{clip-path:inset(0 0 0 100%)}.anim .row:nth-of-type(even).on .video{clip-path:inset(0)}}
 .anim pre{clip-path:inset(0 0 100% 0)}
-.anim pre.on{clip-path:inset(0);transition:clip-path 1.5s steps(17,end) .25s}
+.anim pre.on{clip-path:inset(0);transition:clip-path 1.5s steps(var(--n,26),end) .25s}
 .anim pre code::after{content:"";display:inline-block;width:.55em;height:1.1em;background:var(--accent-text);vertical-align:-.2em;margin-left:3px;animation:blink 1s steps(2) infinite}
 .anim details::details-content{height:0;overflow:clip;transition:height .35s ease,content-visibility .35s allow-discrete}
 .anim details[open]::details-content{height:auto}
@@ -269,23 +269,35 @@ html.tt,html.tt *:not(.ic){transition:background-color .4s,color .4s,border-colo
 <section id="code"><div class="wrap codewrap">
   <div>
     <h2>A bit of code</h2>
-    <p>This is how I check a melee hit on the server before any damage is applied. The client only reports that a swing happened, and the range is a single constant at the top.</p>
+    <p>You don't need to read code to follow this. It's the check the server runs when a player's sword swing says it hit an enemy.</p>
+    <p>Players can cheat by lying to the server, so the server never takes the game client's word for it. It checks that the enemy is close enough, and then that nothing is in the way, like a wall. Without a check like this, someone using cheats could hit enemies from across the map.</p>
+    <p>The grey lines in the code are comments, written in plain English to explain each step.</p>
   </div>
-  <pre aria-label="Luau code example"><code><span class="c">-- Server: decide whether a claimed hit is real</span>
+  <pre aria-label="Luau code example with plain-English comments"><code><span class="c">-- How close the attacker has to be, in studs (Roblox's unit of length).
+-- Change this one number to make attacks reach shorter or longer.</span>
 <span class="k">local</span> MAX_RANGE = 12
 
+<span class="c">-- The player's game says "I hit that enemy". This function checks if
+-- that's true. It gives back true for a real hit, false to ignore it.</span>
 <span class="k">local function</span> validateHit(attacker: Player, target: Model): boolean
-	<span class="k">local</span> a = attacker.Character <span class="k">and</span> attacker.Character.PrimaryPart
-	<span class="k">local</span> t = target.PrimaryPart
-	<span class="k">if not</span> (a <span class="k">and</span> t) <span class="k">then return false end</span>
 
-	<span class="k">local</span> offset = t.Position - a.Position
-	<span class="k">if</span> offset.Magnitude &gt; MAX_RANGE <span class="k">then return false end</span>
+	<span class="c">-- Step 1: find the middle of the attacker's body and the enemy's body.</span>
+	<span class="k">local</span> attackerPrimaryPart = attacker.Character <span class="k">and</span> attacker.Character.PrimaryPart
+	<span class="k">local</span> targetPrimaryPart = target.PrimaryPart
+	<span class="k">if not</span> (attackerPrimaryPart <span class="k">and</span> targetPrimaryPart) <span class="k">then return false end</span> <span class="c">-- one of them is missing</span>
 
+	<span class="c">-- Step 2: is the enemy close enough?</span>
+	<span class="k">local</span> offset = targetPrimaryPart.Position - attackerPrimaryPart.Position
+	<span class="k">if</span> offset.Magnitude &gt; MAX_RANGE <span class="k">then return false end</span> <span class="c">-- too far, ignore it</span>
+
+	<span class="c">-- Step 3: is anything blocking the way? Send an invisible line from
+	-- the attacker to the enemy and see what it touches first.</span>
 	<span class="k">local</span> params = RaycastParams.new()
-	params.FilterDescendantsInstances = { attacker.Character }
+	params.FilterDescendantsInstances = { attacker.Character } <span class="c">-- ignore the attacker's own body</span>
+	<span class="k">local</span> hit = workspace:Raycast(attackerPrimaryPart.Position, offset, params)
 
-	<span class="k">local</span> hit = workspace:Raycast(a.Position, offset, params)
+	<span class="c">-- Step 4: the hit only counts if the first thing the line touched
+	-- is the enemy itself, and not a wall.</span>
 	<span class="k">return</span> hit ~= <span class="k">nil and</span> hit.Instance:IsDescendantOf(target)
 <span class="k">end</span></code></pre>
 </div></section>
@@ -522,7 +534,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll(".rv").forEach(el=>io.observe(el));
 
 /* code block: watch its container, because the block itself starts fully clipped */
-const pre=$("pre");
+const pre=$("pre");pre.style.setProperty("--n",pre.textContent.split("\n").length);
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){pre.classList.add("on");o.disconnect()}},{threshold:.2}).observe(pre.parentElement);
 })();
 </script>
