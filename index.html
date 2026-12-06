@@ -527,35 +527,44 @@ document.querySelectorAll(".video").forEach(v=>{
 /* Form */
 const msg=$("#msg");
 const say=(m,type)=>{msg.hidden=false;msg.className=type;msg.textContent=m};
-try{localStorage.setItem("lastSend",Date.now())}catch(_){}
 $("#form").addEventListener("submit",async e=>{
   e.preventDefault();
   if($("#site").value)return;
   const d={discord:$("#discord").value.trim(),service:$("#service").value,budget:$("#budget").value.trim(),description:$("#description").value.trim()};
   if(d.discord.length<2||!d.service||d.budget.length<2||d.description.length<20)return say("Fill in every field. The description needs at least 20 characters.","err");
   if(!$("#agree").checked)return say("Tick the box to confirm you've read the terms.","err");
-  const text="Commission request\nDiscord: "+d.discord+"\nService: "+d.service+"\nBudget: "+d.budget+"\nDetails: "+d.description;
   try{if(Date.now()-(+localStorage.getItem("lastSend")||0)<60000)return say("Wait a minute before sending another request.","err")}catch(_){}
-
+  const text="Commission request\nDiscord: "+d.discord+"\nService: "+d.service+"\nBudget: "+d.budget+"\nDetails: "+d.description;
   const btn=$("#send");btn.disabled=true;btn.textContent="Sending…";
   try{
     if(FORM_ENDPOINT){
       const r=await fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
-  username:"Portfolio",
-  allowed_mentions:{parse:[]},
-  embeds:[{
-    title:"New commission request",
-    color:0xd9363c,
-    fields:[
-      {name:"Discord",value:d.discord,inline:true},
-      {name:"Service",value:d.service,inline:true},
-      {name:"Budget",value:d.budget,inline:true},
-      {name:"Details",value:d.description.slice(0,1000)},
-      {name:"Terms",value:"Accepted"}
-    ],
-    timestamp:new Date().toISOString()
-  }]
-})});
+        username:"Portfolio",
+        allowed_mentions:{parse:[]},
+        embeds:[{
+          title:"New commission request",
+          color:0xd9363c,
+          fields:[
+            {name:"Discord",value:d.discord,inline:true},
+            {name:"Service",value:d.service,inline:true},
+            {name:"Budget",value:d.budget,inline:true},
+            {name:"Details",value:d.description.slice(0,1000)},
+            {name:"Terms",value:"Accepted"}
+          ],
+          timestamp:new Date().toISOString()
+        }]
+      })});
+      if(!r.ok)throw 0;
+      try{localStorage.setItem("lastSend",Date.now())}catch(_){}
+      say("Request sent. I'll reply within 24 hours.","ok");e.target.reset();
+    }else{
+      try{await navigator.clipboard.writeText(text)}catch(_){}
+      say("Your request is copied. Paste it in a Discord message to me and I'll reply within 24 hours.","ok");
+      window.open(DISCORD_URL,"_blank","noopener");
+    }
+  }catch(_){say("The request couldn't be sent. Try again or message me on Discord.","err")}
+  btn.disabled=false;btn.textContent="Send request";
+});
 
 /* Animations */
 (()=>{
