@@ -527,6 +527,7 @@ document.querySelectorAll(".video").forEach(v=>{
 /* Form */
 const msg=$("#msg");
 const say=(m,type)=>{msg.hidden=false;msg.className=type;msg.textContent=m};
+try{localStorage.setItem("lastSend",Date.now())}catch(_){}
 $("#form").addEventListener("submit",async e=>{
   e.preventDefault();
   if($("#site").value)return;
@@ -534,6 +535,8 @@ $("#form").addEventListener("submit",async e=>{
   if(d.discord.length<2||!d.service||d.budget.length<2||d.description.length<20)return say("Fill in every field. The description needs at least 20 characters.","err");
   if(!$("#agree").checked)return say("Tick the box to confirm you've read the terms.","err");
   const text="Commission request\nDiscord: "+d.discord+"\nService: "+d.service+"\nBudget: "+d.budget+"\nDetails: "+d.description;
+  try{if(Date.now()-(+localStorage.getItem("lastSend")||0)<60000)return say("Wait a minute before sending another request.","err")}catch(_){}
+
   const btn=$("#send");btn.disabled=true;btn.textContent="Sending…";
   try{
     if(FORM_ENDPOINT){
