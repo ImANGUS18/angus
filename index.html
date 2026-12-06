@@ -277,27 +277,27 @@ html.tt,html.tt *:not(.ic){transition:background-color .4s,color .4s,border-colo
 -- Change this one number to make attacks reach shorter or longer.</span>
 <span class="k">local</span> MAX_RANGE = 12
 
-<span class="c">-- The player's game says "I hit that enemy". This function checks if
--- that's true. It gives back true for a real hit, false to ignore it.</span>
+<span class="c">-- the players game says "i hit that enemy, trust me". This function checks if
+-- thats true or not, it gives back TRUE for a real hit, FALSE to ignore it, false hits arent always cheats, could be bad connection</span>
 <span class="k">local function</span> validateHit(attacker: Player, target: Model): boolean
 
-	<span class="c">-- Step 1: find the middle of the attacker's body and the enemy's body.</span>
+	<span class="c">-- first find the middle of the attackers body and the enemys body, for our operations</span>
 	<span class="k">local</span> attackerPrimaryPart = attacker.Character <span class="k">and</span> attacker.Character.PrimaryPart
 	<span class="k">local</span> targetPrimaryPart = target.PrimaryPart
 	<span class="k">if not</span> (attackerPrimaryPart <span class="k">and</span> targetPrimaryPart) <span class="k">then return false end</span> <span class="c">-- one of them is missing</span>
 
-	<span class="c">-- Step 2: is the enemy close enough?</span>
+	<span class="c">-- then is the enemy close enough or not???</span>
 	<span class="k">local</span> offset = targetPrimaryPart.Position - attackerPrimaryPart.Position
 	<span class="k">if</span> offset.Magnitude &gt; MAX_RANGE <span class="k">then return false end</span> <span class="c">-- too far, ignore it</span>
 
-	<span class="c">-- Step 3: is anything blocking the way? Send an invisible line from
-	-- the attacker to the enemy and see what it touches first.</span>
+	<span class="c">-- after that, is anything blocking the way? send an invisible line from
+	-- the attacker to the enemy and see what it touches first</span>
 	<span class="k">local</span> params = RaycastParams.new()
 	params.FilterDescendantsInstances = { attacker.Character } <span class="c">-- ignore the attacker's own body</span>
 	<span class="k">local</span> hit = workspace:Raycast(attackerPrimaryPart.Position, offset, params)
 
-	<span class="c">-- Step 4: the hit only counts if the first thing the line touched
-	-- is the enemy itself, and not a wall.</span>
+	<span class="c">-- lastly the hit only counts if the first thing the line touched
+	-- is the enemy itself, and not a wall or something else</span>
 	<span class="k">return</span> hit ~= <span class="k">nil and</span> hit.Instance:IsDescendantOf(target)
 <span class="k">end</span></code></pre>
 </div></section>
