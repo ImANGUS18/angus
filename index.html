@@ -149,7 +149,10 @@ details p{margin:0 0 10px}
 @media(min-width:760px){.about{grid-template-columns:200px 1fr;gap:48px}}
 .about img{width:150px;height:150px;border-radius:50%;border:3px solid var(--accent);display:block}
 .about p{color:var(--muted);max-width:58ch}
-.certs{margin:0;padding-left:20px;color:var(--muted)}
+.certificates{margin-top:28px;padding:22px 24px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 18%,var(--bg2)),var(--bg2));border:2px solid var(--accent);box-shadow:8px 8px 0 color-mix(in srgb,var(--accent) 28%,transparent)}
+.certificates h3{font-size:1.45rem;color:var(--text);margin-bottom:12px}
+.certs{margin:0;padding-left:24px;color:var(--text);font-size:1.08rem;font-weight:600}
+.certs li{padding:7px 0}
 .contact{display:grid;gap:40px}
 @media(min-width:900px){.contact{grid-template-columns:1fr 1.1fr;gap:72px}}
 .contact .head p{max-width:42ch}
@@ -367,12 +370,14 @@ html.tt,html.tt *:not(.ic){transition:background-color .4s,color .4s,border-colo
   <div>
     <h2>About me</h2>
     <p style="margin-top:14px">I'm Angus and I write gameplay scripts for Roblox, mostly combat, enemy AI and character movement. If your idea isn't something I can do well, I'll say so.</p>
-    <p style="margin-bottom:8px">Certificates:</p>
+    <div class="certificates">
+    <h3>Certificates</h3>
     <ul class="certs">
       <li>Python Advanced, Kodland (Russia)</li>
       <li>Web Design and Backend, Google (Spain)</li>
       <li>Cyber Analyst, UDE (Uruguay)</li>
     </ul>
+    </div>
   </div>
 </div></section>
 
