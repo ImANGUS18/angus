@@ -273,11 +273,11 @@ html.tt,html.tt *:not(.ic){transition:background-color .4s,color .4s,border-colo
     <p>Players can cheat by lying to the server, so the server never takes the game client's word for it. It checks that the enemy is close enough, and then that nothing is in the way, like a wall. Without a check like this, someone using cheats could hit enemies from across the map.</p>
     <p>The grey lines in the code are comments, written in plain English to explain each step.</p>
   </div>
-  <pre aria-label="Luau code example with plain-English comments"><code><span class="c">-- How close the attacker has to be, in studs (Roblox's unit of length).
--- Change this one number to make attacks reach shorter or longer.</span>
+  <pre aria-label="Luau code example with plain-English comments"><code><span class="c">-- how close the attacker has to be, in studs (robloxs unit of length)
+-- change this one number to make attacks reach shorter or longer, you choose</span>
 <span class="k">local</span> MAX_RANGE = 12
 
-<span class="c">-- the players game says "i hit that enemy, trust me". This function checks if
+<span class="c">-- the players game says "i hit that enemy, trust me" This function checks if
 -- thats true or not, it gives back TRUE for a real hit, FALSE to ignore it, false hits arent always cheats, could be bad connection</span>
 <span class="k">local function</span> validateHit(attacker: Player, target: Model): boolean
 
@@ -293,7 +293,7 @@ html.tt,html.tt *:not(.ic){transition:background-color .4s,color .4s,border-colo
 	<span class="c">-- after that, is anything blocking the way? send an invisible line from
 	-- the attacker to the enemy and see what it touches first</span>
 	<span class="k">local</span> params = RaycastParams.new()
-	params.FilterDescendantsInstances = { attacker.Character } <span class="c">-- ignore the attacker's own body</span>
+	params.FilterDescendantsInstances = { attacker.Character } <span class="c">-- ignore the attackers own body obviously</span>
 	<span class="k">local</span> hit = workspace:Raycast(attackerPrimaryPart.Position, offset, params)
 
 	<span class="c">-- lastly the hit only counts if the first thing the line touched
