@@ -6,7 +6,7 @@
 <title>AngusMontana Roblox Scripter</title>
 <meta name="description" content="Roblox scripter focused on combat systems, enemy AI, weapons and character movement in clean, modular Luau.">
 <link rel="icon" href="angus-icon.webp" type="image/webp">
-<script>document.documentElement.classList.add("js");try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -81,52 +81,10 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .checkrow{display:flex;gap:10px;font-weight:400;align-items:flex-start}.checkrow input{width:auto;margin-top:5px}
 footer{padding:36px 0;border-top:1px solid var(--line);font-size:.88rem;color:var(--muted)}
 footer p{max-width:75ch;margin:0 0 8px}
-.herogrid{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
-@media(max-width:860px){.herogrid{grid-template-columns:1fr}.demo{max-width:380px}}
-@keyframes up{to{opacity:1;transform:none}}
-.rise{opacity:0;transform:translateY(14px);animation:up .8s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d,0s)}
-.hero h1 .w{display:inline-block;opacity:0;transform:translateY(.5em);animation:up .8s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*110ms + 150ms)}
-.slash{display:block;height:4px;width:0;background:var(--accent);transform:skewX(-35deg);margin:22px 0 0;animation:slash .6s .85s cubic-bezier(.2,.7,.2,1) forwards}
-@keyframes slash{to{width:140px}}
-.demo{width:100%;height:auto;max-width:460px;justify-self:end}
-.demo *{fill:none;stroke:var(--muted);stroke-width:2}
-.demo .shooter *{fill:var(--panel)}
-.demo .ray{stroke:var(--accent);stroke-width:3;stroke-dasharray:1;stroke-dashoffset:1;animation:ray 4.5s 1.4s infinite}
-.demo .bull{fill:var(--accent);stroke:none}
-.demo .hit{stroke:var(--accent);opacity:0;transform-box:fill-box;transform-origin:center;animation:hit 4.5s 1.4s infinite}
-.demo .target{transform-box:fill-box;transform-origin:center;animation:shake 4.5s 1.4s infinite}
-.demo .shooter{animation:recoil 4.5s 1.4s infinite}
-.demo .lbl{fill:var(--muted);stroke:none;font:500 13px "Instrument Sans",sans-serif;opacity:0;animation:lbl 4.5s 1.4s infinite}
-@keyframes ray{0%,18%{stroke-dashoffset:1}28%,34%{stroke-dashoffset:0;opacity:1}42%,100%{stroke-dashoffset:0;opacity:0}}
-@keyframes hit{0%,28%{opacity:0;transform:scale(1)}30%{opacity:1}55%,100%{opacity:0;transform:scale(4.5)}}
-@keyframes shake{0%,28%{transform:none}31%{transform:translateX(6px)}35%{transform:translateX(-3px)}40%,100%{transform:none}}
-@keyframes recoil{0%,18%{transform:none}20%{transform:translateX(-5px)}30%,100%{transform:none}}
-@keyframes lbl{0%,32%{opacity:0}40%,80%{opacity:1}92%,100%{opacity:0}}
-#bar{position:fixed;top:0;left:0;right:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;z-index:10}
-nav a{position:relative;padding:4px 0}
-nav a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .25s}
-nav a:hover::after,nav a.on::after{transform:scaleX(1)}nav a.on{color:var(--text)}
-.js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
-.js .rv.in{opacity:1;transform:none}
-.btn{transition:transform .2s,filter .2s,box-shadow .2s}
-.btn:hover{transform:translateY(-2px)}.btn.primary:hover{box-shadow:0 8px 24px rgba(229,72,77,.3)}
-.video{transition:border-color .25s,transform .3s}
-.project:hover .video{border-color:var(--accent);transform:translateY(-4px)}
-.video img{position:absolute;inset:0;transition:transform .6s,opacity .3s}
-.project:hover .video img{transform:scale(1.05);opacity:.95}
-.play span{position:relative;width:64px;height:64px;border-radius:50%;background:var(--accent);display:grid;place-items:center;font-size:1.3rem;padding-left:4px;transition:transform .25s;animation:ping 2.6s infinite}
-.play:hover span{transform:scale(1.12)}
-@keyframes ping{0%{box-shadow:0 0 0 0 rgba(229,72,77,.5)}70%,100%{box-shadow:0 0 0 18px rgba(229,72,77,0)}}
-tbody tr:hover td{background:var(--panel)}
-.cols>div{border-top:2px solid var(--line);padding-top:16px;transition:border-color .3s}
-.cols>div:hover{border-color:var(--accent)}
-details[open]>div{animation:open .3s ease}
-@keyframes open{from{opacity:0;transform:translateY(-6px)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.demo *{animation:none!important}.demo .ray{stroke-dashoffset:0}.js .rv{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div id="bar"></div>
 <header><div class="wrap">
   <a class="brand" href="#top"><img src="angus-icon.webp" alt="">AngusMontana</a>
   <nav aria-label="Main"><a href="#work">Work</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#terms">Terms</a><a href="#contact">Contact</a></nav>
@@ -134,22 +92,11 @@ details[open]>div{animation:open .3s ease}
 </div></header>
 
 <main id="top">
-<section class="hero"><div class="wrap herogrid">
-  <div>
-    <div class="status rise"><i></i>Taking commissions. I usually reply within 24 hours.</div>
-    <h1>Roblox gameplay engineering.</h1>
-    <span class="slash"></span>
-    <p class="rise" style="--d:.8s">Modular Luau with server-side validation, built so your team can keep tuning and extending it after I'm gone.</p>
-    <div class="rise" style="--d:.95s"><a class="btn primary" href="#contact">Request a commission</a><a class="btn" href="#work">See my work</a></div>
-  </div>
-  <svg class="demo rise" style="--d:.6s" viewBox="0 0 420 260" role="img" aria-label="Animation of a shot fired from a player, hitting a target and being validated by the server">
-    <line x1="20" y1="212" x2="400" y2="212"/>
-    <g class="shooter"><circle cx="70" cy="190" r="14"/><rect x="84" y="186" width="26" height="6" rx="2"/></g>
-    <line class="ray" x1="112" y1="189" x2="318" y2="189" pathLength="1"/>
-    <g class="target"><circle cx="340" cy="189" r="22"/><circle cx="340" cy="189" r="12"/><circle class="bull" cx="340" cy="189" r="3"/></g>
-    <circle class="hit" cx="340" cy="189" r="8"/>
-    <text class="lbl" x="210" y="130" text-anchor="middle">server: hit validated</text>
-  </svg>
+<section class="hero"><div class="wrap">
+  <div class="status"><i></i>Taking commissions. I usually reply within 24 hours.</div>
+  <h1>Roblox gameplay engineering.</h1>
+  <p>Modular Luau with server-side validation, built so your team can keep tuning and extending it after I'm gone.</p>
+  <a class="btn primary" href="#contact">Request a commission</a><a class="btn" href="#work">See my work</a>
 </div></section>
 
 <section id="work"><div class="wrap">
@@ -203,16 +150,17 @@ details[open]>div{animation:open .3s ease}
   <h2>Pricing</h2>
   <p class="lead">Starting ranges, not fixed quotes. The final price depends on scope, complexity and how much of your existing code I have to work around.</p>
   <table>
-    <thead><tr><th>Type</th><th>Typical work</th><th>Examples</th><th>Starting range</th></tr></thead>
+    <thead><tr><th>Size</th><th>Typical work</th><th>Examples</th><th>Starting range</th></tr></thead>
     <tbody>
       <tr><td>Small</td><td>Isolated fixes and mechanics</td><td>Bug fixes, simple tools, minor optimization</td><td class="price">$20 – $40<br><span class="meta">≈ 5,300 – 10,500 Robux</span></td></tr>
       <tr><td>Medium</td><td>One system, end to end</td><td>AI behaviors, combat modules, round systems, inventories</td><td class="price">$50 – $90<br><span class="meta">≈ 13,200 – 23,700 Robux</span></td></tr>
       <tr><td>Large</td><td>Multi-system features</td><td>Complex gameplay loops, deep integration with an existing codebase</td><td class="price">From $120<br><span class="meta">≈ 31,600+ Robux</span></td></tr>
       <tr><td>Hourly</td><td>Support and out-of-scope work</td><td>Changes after delivery, tasks without a clear spec, code review, debugging your existing systems</td><td class="price">$30 / hour<br><span class="meta">≈ 8,000 Robux / hour</span></td></tr>
       <tr><td>Monthly</td><td>Ongoing development</td><td>About 30 reserved hours per month, priority replies, a steady stream of features and fixes for a live game</td><td class="price">From $800 / month<br><span class="meta">≈ 212,000 Robux / month</span></td></tr>
+
     </tbody>
   </table>
-  <p class="note">Hourly work is billed in 30-minute increments, and I send a time log with each invoice. The monthly rate is paid upfront at the start of each month, and unused hours don't roll over. Robux amounts are approximate and depend on how the payment is made. See the payment terms below.</p>
+  <p class="note">Robux amounts are approximate and depend on how the payment is made. See the payment terms below.</p>
 </div></section>
 
 <section id="terms"><div class="wrap">
@@ -225,7 +173,7 @@ details[open]>div{animation:open .3s ease}
       <p>Commissions under $40 are paid in full upfront.</p></div></details>
     <details><summary>Late payments</summary><div>
       <p>The final payment is due within 3 days of me notifying you that the work is ready. After that:</p>
-      <ul><li>A late fee of <b>10% of the unpaid balance</b> is added for every full week the payment is late. It is simple, not compounding.</li><li>Example: a $100 commission with $70 outstanding adds $7 per week.</li><li>Total late fees never exceed 50% of the agreed price.</li><li>While a balance is unpaid I may pause all work, withhold the source files and remove my scripts from your game.</li><li>If a balance is more than 30 days late, I may treat the commission as abandoned and keep all payments made, and report the non-payment in mutual Discord servers.</li></ul></div></details>
+      <ul><li>A late fee of <b>10% of the unpaid balance</b> is added for every full week the payment is late. It is simple, not compounding.</li><li>Example: a $100 commission with $70 outstanding adds $7 per week.</li><li>Total late fees never exceed 50% of the agreed price.</li><li>While a balance is unpaid I may pause all work, withhold the source files and remove my scripts from your game.</li><li>If a balance is more than 30 days late, I may treat the commission as abandoned and keep all payments made + filling a report on mutual servers.</li></ul></div></details>
     <details><summary>Accepted payment methods</summary><div>
       <ul><li><b>PayPal:</b> Goods and Services only, or invoice. Friends and Family is not accepted. You pay the fees.</li><li><b>Crypto:</b> Agreed in advance. The amount is fixed in USD at the time of the quote.</li><li><b>Robux:</b> Through a game pass or group payout. Roblox takes a marketplace cut, so the price is set so that I receive the agreed amount after that cut.</li><li>Chargebacks, disputes opened after confirmed delivery, or reversed payments end the license to use my work. I may remove it from your game.</li></ul></div></details>
     <details><summary>Scope and changes</summary><div>
@@ -271,7 +219,7 @@ details[open]>div{animation:open .3s ease}
 </div></footer>
 
 <script>
-const WEBHOOK_URL="YOUR_DISCORD_WEBHOOK_URL_HERE";
+const WEBHOOK_URL="https://discord.com/api/webhooks/1532851202709258362/U0FW_L3fKITSMqQL72jQLNslpztWagb4jIcoDkGk5tm9V5FPY6iXxR2C2FLuRbWupz0e";
 const $=s=>document.querySelector(s);
 $("#year").textContent=new Date().getFullYear();
 
@@ -288,7 +236,7 @@ document.querySelectorAll(".video").forEach(v=>{
   const id=v.dataset.yt,t=v.dataset.title;
   const a=document.createElement("button");
   a.type="button";a.className="play";a.setAttribute("aria-label","Play video: "+t);
-  a.innerHTML='<img src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg" alt="" loading="lazy"><span>▶</span>';
+  a.innerHTML='<img src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg" alt="" loading="lazy"><span style="position:absolute">▶</span>';
   a.onclick=()=>{
     if(location.protocol==="file:"){window.open("https://www.youtube.com/watch?v="+id,"_blank","noopener");return}
     const f=document.createElement("iframe");
@@ -298,23 +246,6 @@ document.querySelectorAll(".video").forEach(v=>{
   };
   v.appendChild(a);
 });
-
-/* Hero headline: reveal word by word */
-const h1=$(".hero h1");
-h1.innerHTML=h1.textContent.split(" ").map((w,i)=>'<span class="w" style="--i:'+i+'">'+w+'</span>').join(" ");
-
-/* Scroll progress */
-const bar=$("#bar");
-addEventListener("scroll",()=>{const m=document.documentElement.scrollHeight-innerHeight;bar.style.transform="scaleX("+(m>0?scrollY/m:0)+")"},{passive:true});
-
-/* Reveal on scroll, staggered among siblings */
-const io=new IntersectionObserver((es,o)=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add("in");o.unobserve(e.target);setTimeout(()=>e.target.style.transitionDelay="",1000)}),{threshold:.12});
-document.querySelectorAll("section:not(.hero) h2,section:not(.hero) .lead,.project,.cols>div,tbody tr,.callout,.terms details,.contact>*").forEach(el=>{el.classList.add("rv");el.style.transitionDelay=([...el.parentNode.children].indexOf(el)%4)*80+"ms";io.observe(el)});
-
-/* Highlight the nav link of the section in view */
-const links=[...document.querySelectorAll("nav a")];
-const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle("on",l.hash==="#"+e.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
-document.querySelectorAll("section[id]").forEach(x=>so.observe(x));
 
 /* Form */
 const status=$("#status");
