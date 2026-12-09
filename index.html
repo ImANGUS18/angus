@@ -427,13 +427,50 @@ html.tt,html.tt *:not(.ic){transition:background-color .4s,color .4s,border-colo
 </div></section>
 </main>
 
-<footer><div class="wrap foot">
-  <div>
-    <p>I only take credit for the scripting: the Luau code and the gameplay logic. The animations, sounds, models and UI art in these videos aren't necessarily mine. Some projects are my own, and others are existing games where I fixed bugs, rewrote systems or added features.</p>
-    <p>© <span id="year"></span> Angus</p>
+<footer>
+  <div class="wrap foot">
+    <p>AngusMontana — Roblox gameplay systems in Luau.</p>
+    <div class="visits">
+      <span>Visitors</span>
+      <b id="visit-count">--</b>
+    </div>
   </div>
-  <p class="visits" id="visits" hidden><b id="vnum">0</b> visitors</p>
-</div></footer>
+</footer>
+
+<script>
+(async function () {
+  const el = document.getElementById("visit-count");
+  if (!el) return;
+
+  const storageKey = "angus_visit_counted";
+  let alreadyCounted = false;
+  try {
+    alreadyCounted = sessionStorage.getItem(storageKey) === "1";
+  } catch (e) {}
+
+  try {
+    const method = alreadyCounted ? "GET" : "POST";
+    const res = await fetch("/api/visits", {
+      method,
+      cache: "no-store",
+      headers: method === "POST" ? { "Content-Type": "application/json" } : undefined,
+    });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+
+    const data = await res.json();
+    if (typeof data.count === "number") {
+      el.textContent = data.count.toLocaleString();
+      if (method === "POST") {
+        try {
+          sessionStorage.setItem(storageKey, "1");
+        } catch (e) {}
+      }
+    }
+  } catch (err) {
+    el.textContent = "—";
+  }
+})();
+</script>
 
 <a class="btn red float" href="https://discord.com/users/1400581855006429358" target="_blank" rel="noopener noreferrer">Discord</a>
 
