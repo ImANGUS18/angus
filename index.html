@@ -459,6 +459,32 @@ html.tt,html.tt *:not(.ic){transition:background-color .4s,color .4s,border-colo
 </div></footer>
 
 <script>
+(async function loadVisits() {
+    const el = document.getElementById("visit-count");
+    if (!el) return;
+
+    const storageKey = "angus_visit_counted";
+    let alreadyCounted = false;
+    try { alreadyCounted = sessionStorage.getItem(storageKey) === "1"; } catch (e) {}
+
+    try {
+      const method = alreadyCounted ? "GET" : "POST";
+      const res = await fetch("/api/visits", {
+        method,
+        cache: "no-store",
+        headers: method === "POST" ? { "Content-Type": "application/json" } : undefined,
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      if (typeof data.count === "number") {
+        el.textContent = data.count.toLocaleString();
+        if (method === "POST") {
+          try { sessionStorage.setItem(storageKey, "1"); } catch (e) {}
+        }
+      }
+    } catch (err) {
+      el.textContent = "—";
+    }
 (async function () {
   const el = document.getElementById("visit-count");
   if (!el) return;
