@@ -191,8 +191,31 @@ textarea{resize:vertical;min-height:130px}
 footer{padding:36px 0 96px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
 footer p{max-width:78ch}
 .foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
-.visits{margin:0 0 0 auto;text-align:right;font-size:.9rem}
-.visits b{display:block;font:800 1.7rem "Bricolage Grotesque",sans-serif;line-height:1.1;color:var(--accent-text)}
+.visits{
+  position:fixed;
+  right:16px;
+  bottom:16px;
+  z-index:25;
+  padding:10px 14px;
+  background:color-mix(in srgb,var(--bg2) 92%,transparent);
+  backdrop-filter:blur(8px);
+  border:1px solid var(--line);
+  border-radius:10px;
+  text-align:right;
+  font-size:.82rem;
+  color:var(--muted);
+  box-shadow:0 8px 24px rgba(0,0,0,.22);
+  pointer-events:none;
+}
+.visits b{
+  display:block;
+  font:800 1.45rem "Bricolage Grotesque",sans-serif;
+  line-height:1.1;
+  color:var(--accent-text);
+}
+@media(max-width:820px){
+  .visits{bottom:76px}
+}
 .float{position:fixed;right:16px;bottom:16px;z-index:15;display:none}
 @media(max-width:820px){.float{display:inline-flex}}
 
@@ -427,15 +450,13 @@ html.tt,html.tt *:not(.ic){transition:background-color .4s,color .4s,border-colo
 </div></section>
 </main>
 
-<footer>
-  <div class="wrap foot">
-    <p>AngusMontana — Roblox gameplay systems in Luau.</p>
-    <div class="visits">
-      <span>Visitors</span>
-      <b id="visit-count">--</b>
-    </div>
+<footer><div class="wrap foot">
+  <div>
+    <p>I only take credit for the scripting: the Luau code and the gameplay logic. The animations, sounds, models and UI art in these videos aren't necessarily mine. Some projects are my own, and others are existing games where I fixed bugs, rewrote systems or added features.</p>
+    <p>© <span id="year"></span> Angus</p>
   </div>
-</footer>
+  <p class="visits" id="visits" hidden><b id="vnum">0</b> visitors</p>
+</div></footer>
 
 <script>
 (async function () {
@@ -623,5 +644,9 @@ const pre=$("pre");pre.style.setProperty("--n",pre.textContent.split("\n").lengt
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){pre.classList.add("on");o.disconnect()}},{threshold:.2}).observe(pre.parentElement);
 })();
 </script>
+	<div class="visits" aria-live="polite">
+  <span>Visitors</span>
+  <b id="visit-count">--</b>
+</div>
 </body>
 </html>
