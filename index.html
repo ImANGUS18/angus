@@ -455,69 +455,12 @@ html.tt,html.tt *:not(.ic){transition:background-color .4s,color .4s,border-colo
     <p>I only take credit for the scripting: the Luau code and the gameplay logic. The animations, sounds, models and UI art in these videos aren't necessarily mine. Some projects are my own, and others are existing games where I fixed bugs, rewrote systems or added features.</p>
     <p>© <span id="year"></span> Angus</p>
   </div>
-  <p class="visits" id="visits" hidden><b id="vnum">0</b> visitors</p>
 </div></footer>
 
-<script>
-(async function loadVisits() {
-    const el = document.getElementById("visit-count");
-    if (!el) return;
-
-    const storageKey = "angus_visit_counted";
-    let alreadyCounted = false;
-    try { alreadyCounted = sessionStorage.getItem(storageKey) === "1"; } catch (e) {}
-
-    try {
-      const method = alreadyCounted ? "GET" : "POST";
-      const res = await fetch("/api/visits", {
-        method,
-        cache: "no-store",
-        headers: method === "POST" ? { "Content-Type": "application/json" } : undefined,
-      });
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      const data = await res.json();
-      if (typeof data.count === "number") {
-        el.textContent = data.count.toLocaleString();
-        if (method === "POST") {
-          try { sessionStorage.setItem(storageKey, "1"); } catch (e) {}
-        }
-      }
-    } catch (err) {
-      el.textContent = "—";
-    }
-(async function () {
-  const el = document.getElementById("visit-count");
-  if (!el) return;
-
-  const storageKey = "angus_visit_counted";
-  let alreadyCounted = false;
-  try {
-    alreadyCounted = sessionStorage.getItem(storageKey) === "1";
-  } catch (e) {}
-
-  try {
-    const method = alreadyCounted ? "GET" : "POST";
-    const res = await fetch("/api/visits", {
-      method,
-      cache: "no-store",
-      headers: method === "POST" ? { "Content-Type": "application/json" } : undefined,
-    });
-    if (!res.ok) throw new Error("HTTP " + res.status);
-
-    const data = await res.json();
-    if (typeof data.count === "number") {
-      el.textContent = data.count.toLocaleString();
-      if (method === "POST") {
-        try {
-          sessionStorage.setItem(storageKey, "1");
-        } catch (e) {}
-      }
-    }
-  } catch (err) {
-    el.textContent = "—";
-  }
-})();
-</script>
+<div class="visits" id="visits" aria-live="polite">
+  <span>Visitors</span>
+  <b id="visit-count">--</b>
+</div>
 
 <a class="btn red float" href="https://discord.com/users/1400581855006429358" target="_blank" rel="noopener noreferrer">Discord</a>
 
@@ -526,13 +469,6 @@ const FORM_ENDPOINT="https://discord.com/api/webhooks/1532851202709258362/U0FW_L
 const DISCORD_URL="https://discord.com/users/1400581855006429358";
 const $=s=>document.querySelector(s);
 $("#year").textContent=new Date().getFullYear();
-
-$("#theme").onclick=()=>{
-  const el=document.documentElement;
-  const dark=el.dataset.theme?el.dataset.theme==="dark":!matchMedia("(prefers-color-scheme: light)").matches;
-  el.dataset.theme=dark?"light":"dark";
-  try{localStorage.setItem("theme",el.dataset.theme)}catch(e){}
-};
 
 /* Videos load only when played */
 document.querySelectorAll(".video").forEach(v=>{
@@ -595,25 +531,36 @@ $("#form").addEventListener("submit",async e=>{
   btn.disabled=false;btn.textContent="Send request";
 });
 
-/* Visitor counter: counts each browser once, then only reads the number */
+/* Visitor counter: counts once per browser session via /api/visits */
 (async()=>{
+  const el=$("#visit-count");
+  if(!el)return;
+  const key="angus_visit_counted";
+  let seen=false;
+  try{seen=sessionStorage.getItem(key)==="1"}catch(_){}
   try{
-    let seen=false;try{seen=localStorage.getItem("visited")==="1"}catch(_){}
-    const r=await fetch("/api/visits",{method:seen?"GET":"POST"});
-    if(!r.ok)return;
+    const r=await fetch("/api/visits",{method:seen?"GET":"POST",cache:"no-store"});
+    if(!r.ok)throw new Error("HTTP "+r.status);
     const d=await r.json();
     if(typeof d.count!=="number")return;
-    $("#vnum").textContent=d.count.toLocaleString("en-US");
-    $("#visits").hidden=false;
-    if(!seen)try{localStorage.setItem("visited","1")}catch(_){}
-  }catch(_){}
+    el.textContent=d.count.toLocaleString("en-US");
+    if(!seen)try{sessionStorage.setItem(key,"1")}catch(_){}
+  }catch(_){
+    el.textContent="—";
+  }
 })();
 
-/* Motion */
+/* Theme + Motion */
 (()=>{
 const root=document.documentElement;
 const th=$("#theme"),ic=th.querySelector(".ic");let rot=0;
-th.addEventListener("click",()=>{root.classList.add("tt");setTimeout(()=>root.classList.remove("tt"),500);rot+=180;ic.style.transform="rotate("+rot+"deg)"});
+th.addEventListener("click",()=>{
+  const dark=root.dataset.theme?root.dataset.theme==="dark":!matchMedia("(prefers-color-scheme: light)").matches;
+  root.dataset.theme=dark?"light":"dark";
+  try{localStorage.setItem("theme",root.dataset.theme)}catch(_){}
+  root.classList.add("tt");setTimeout(()=>root.classList.remove("tt"),500);
+  rot+=180;ic.style.transform="rotate("+rot+"deg)";
+});
 
 const prog=$("#prog"),hd=$("header");let tick=false;
 const onScroll=()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{const m=root.scrollHeight-innerHeight;prog.style.transform="scaleX("+(m>0?Math.min(scrollY/m,1):0)+")";hd.classList.toggle("sc",scrollY>20);tick=false})};
@@ -670,9 +617,5 @@ const pre=$("pre");pre.style.setProperty("--n",pre.textContent.split("\n").lengt
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){pre.classList.add("on");o.disconnect()}},{threshold:.2}).observe(pre.parentElement);
 })();
 </script>
-	<div class="visits" aria-live="polite">
-  <span>Visitors</span>
-  <b id="visit-count">--</b>
-</div>
 </body>
 </html>
