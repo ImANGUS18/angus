@@ -69,6 +69,8 @@ nav a.act::after,nav a:hover::after{transform:scaleX(1)}
 .hero{padding:clamp(40px,7vw,88px) 0 clamp(48px,8vw,96px)}
 .hero .wrap{display:grid;gap:40px;align-items:center}
 @media(min-width:900px){.hero .wrap{grid-template-columns:1.05fr 1fr;gap:56px}}
+.years{font:700 clamp(1.15rem,2.6vw,1.4rem) "Bricolage Grotesque",sans-serif;margin:0 0 6px}
+.years b{color:var(--accent-text)}
 .status{color:var(--muted);font-size:.95rem;margin-bottom:20px}
 .hero h1{font-size:clamp(2.5rem,7.4vw,4.7rem);font-weight:800}
 .hero .sub{font-size:clamp(1.05rem,2.2vw,1.2rem);color:var(--muted);max-width:46ch;margin:22px 0 30px}
@@ -111,6 +113,15 @@ nav a.act::after,nav a:hover::after{transform:scaleX(1)}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:20px;background:#0f131b;color:#d7dcea;border:1px solid var(--line);overflow-x:auto;font:.86rem/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;tab-size:4}
 pre .k{color:#ff8b90}pre .c{color:#7d879b}
 
+/* certificates */
+.cert{display:grid;gap:8px 24px;padding:30px 0;border-top:1px solid var(--line);transition:background-color .3s ease,padding .25s ease}
+.cert:last-child{border-bottom:1px solid var(--line)}
+@media(min-width:760px){.cert{grid-template-columns:1fr auto;align-items:center}}
+.cert h3{font-size:clamp(2rem,5vw,3.2rem);font-weight:800}
+.cert p{margin:4px 0 0;color:var(--muted);font-size:1.1rem}
+.cert .where{font:700 1rem "Bricolage Grotesque",sans-serif;color:var(--accent-text)}
+.langs a{text-decoration:underline;text-underline-offset:3px;color:var(--text)}
+
 /* reviews */
 .rev{display:grid;gap:16px}
 @media(min-width:800px){.rev{grid-template-columns:repeat(6,1fr)}.rev .r{grid-column:span 2}.rev .r.big{grid-column:span 3}}
@@ -149,10 +160,7 @@ details p{margin:0 0 10px}
 @media(min-width:760px){.about{grid-template-columns:200px 1fr;gap:48px}}
 .about img{width:150px;height:150px;border-radius:50%;border:3px solid var(--accent);display:block}
 .about p{color:var(--muted);max-width:58ch}
-.certificates{margin-top:28px;padding:22px 24px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 18%,var(--bg2)),var(--bg2));border:2px solid var(--accent);box-shadow:8px 8px 0 color-mix(in srgb,var(--accent) 28%,transparent)}
-.certificates h3{font-size:1.45rem;color:var(--text);margin-bottom:12px}
-.certs{margin:0;padding-left:24px;color:var(--text);font-size:1.08rem;font-weight:600}
-.certs li{padding:7px 0}
+.certs{margin:0;padding-left:20px;color:var(--muted)}
 .contact{display:grid;gap:40px}
 @media(min-width:900px){.contact{grid-template-columns:1fr 1.1fr;gap:72px}}
 .contact .head p{max-width:42ch}
@@ -177,7 +185,7 @@ footer p{max-width:78ch}
 /* motion */
 @media(hover:hover){
   .r:hover{transform:translateY(-5px);border-color:var(--accent)}
-  .plan:hover{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 12%,transparent),transparent);padding-left:14px;box-shadow:inset 3px 0 0 var(--accent)}
+  .plan:hover,.cert:hover{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 12%,transparent),transparent);padding-left:14px;box-shadow:inset 3px 0 0 var(--accent)}
 }
 .anim .btn:hover{transform:translateY(-2px)}
 .anim .btn:active{transform:none}
@@ -194,7 +202,7 @@ html.tt,html.tt *:not(.ic){transition:background-color .4s,color .4s,border-colo
 .w>span{display:inline-block}
 .anim .w>span{animation:up .85s calc(.12s + var(--i)*.07s) backwards cubic-bezier(.2,.7,.2,1)}
 .anim .hero .wrap>div:first-child>:not(h1){animation:in .7s calc(.4s + var(--n,0)*.09s) backwards cubic-bezier(.2,.7,.2,1)}
-.anim .hero .status{animation-delay:.05s}
+.anim .hero .years,.anim .hero .status{animation-delay:.05s}
 .anim .hero .stage{animation:in .8s .2s backwards cubic-bezier(.2,.7,.2,1)}
 .anim .stage .video{animation:wipe 1.1s .45s backwards cubic-bezier(.7,0,.2,1)}
 .anim .track{animation:mq var(--dur,36s) linear infinite}
@@ -220,17 +228,19 @@ html.tt,html.tt *:not(.ic){transition:background-color .4s,color .4s,border-colo
 <div class="prog" id="prog"></div>
 <header><div class="wrap bar">
   <a class="brand" href="#top"><img src="angus-icon.webp" alt="">AngusMontana</a>
-  <nav aria-label="Main"><a href="#work">Work</a><a href="#code">Code</a><a href="#reviews">Reviews</a><a href="#pricing">Pricing</a><a href="#terms">Terms</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Main"><a href="#certificates">Certificates</a><a href="#work">Work</a><a href="#code">Code</a><a href="#reviews">Reviews</a><a href="#pricing">Pricing</a><a href="#terms">Terms</a><a href="#contact">Contact</a></nav>
   <button class="tbtn" id="theme" type="button" aria-label="Switch light and dark theme"><span class="ic">◐</span></button>
 </div></header>
 
 <main id="top">
 <section class="hero"><div class="wrap">
   <div>
+    <p class="years"><b>6+ years</b> scripting for Roblox</p>
     <p class="status">Taking commissions. I usually reply within a day.</p>
     <h1>I think about the engineering behind Roblox games.</h1>
     <p class="sub">Modular Luau with server-side checks and config files your team can edit after I deliver.</p>
     <div class="btns"><a class="btn red" href="#contact">Request a commission</a><a class="btn ghost" href="#work">Watch the systems</a></div>
+    <p class="langs">Certificates from Google, Kodland and UDE. <a href="#certificates">See them</a>.</p>
     <p class="langs">I work in English and Spanish. Trabajo también en español.</p>
   </div>
   <div class="stage">
@@ -240,6 +250,15 @@ html.tt,html.tt *:not(.ic){transition:background-color .4s,color .4s,border-colo
 </div></section>
 
 <div class="marq" aria-label="Tools and techniques I use"><div class="track"><ul><li>Luau</li><li>Roblox Studio</li><li>Team Create</li><li>Rojo</li><li>Git</li><li>Blender</li><li>DataStores</li><li>Raycasting</li><li>PathfindingService</li><li>Webhooks</li></ul><ul aria-hidden="true"><li>Luau</li><li>Roblox Studio</li><li>Team Create</li><li>Rojo</li><li>Git</li><li>Blender</li><li>DataStores</li><li>Raycasting</li><li>PathfindingService</li><li>Webhooks</li></ul></div></div>
+
+<section id="certificates"><div class="wrap">
+  <div class="head"><h2>Certificates</h2><p>Three certificates, from Google, UDE and Kodland. Ask me for the files if you want to check them.</p></div>
+  <div>
+    <div class="cert"><div><h3>Google</h3><p>Web Design and Backend</p></div><span class="where">Certificate, Spain</span></div>
+    <div class="cert"><div><h3>UDE</h3><p>Cyber Analyst</p></div><span class="where">Certificate, Uruguay</span></div>
+    <div class="cert"><div><h3>Kodland</h3><p>Python Advanced</p></div><span class="where">Certificate, Russia</span></div>
+  </div>
+</div></section>
 
 <section id="work" class="alt"><div class="wrap">
   <div class="head"><h2>Other things I've made</h2><p>Gameplay recordings. Click one to play it.</p></div>
@@ -361,6 +380,7 @@ html.tt,html.tt *:not(.ic){transition:background-color .4s,color .4s,border-colo
     <details><summary>Can you work with my existing code?</summary><div><p>Yes. Send me the place or the scripts involved and I'll tell you how much cleanup is needed before I quote. Reading and debugging existing systems is billed hourly.</p></div></details>
     <details><summary>How do I pay in Robux?</summary><div><p>With a game pass or a group payout. I'll tell you the exact amount to set.</p></div></details>
     <details><summary>How long does it take?</summary><div><p>A medium system usually takes one to two weeks. I give you an estimated date once the scope is agreed.</p></div></details>
+    <details><summary>Do you use AI?</summary><div><p>I write and test the gameplay code myself. If I ever use AI, it's for small things like checking my spelling, never to generate the systems you're paying for.</p></div></details>
     <details><summary>¿Hablás español?</summary><div><p>Sí, podemos hablar todo el proyecto en español.</p></div></details>
   </div>
 </div></section>
@@ -369,15 +389,7 @@ html.tt,html.tt *:not(.ic){transition:background-color .4s,color .4s,border-colo
   <img src="angus-icon.webp" alt="AngusMontana avatar" width="150" height="150">
   <div>
     <h2>About me</h2>
-    <p style="margin-top:14px">I'm Angus and I write gameplay scripts for Roblox, mostly combat, enemy AI and character movement. If your idea isn't something I can do well, I'll say so.</p>
-    <div class="certificates">
-    <h3>Certificates</h3>
-    <ul class="certs">
-      <li>Python Advanced, Kodland (Russia)</li>
-      <li>Web Design and Backend, Google (Spain)</li>
-      <li>Cyber Analyst, UDE (Uruguay)</li>
-    </ul>
-    </div>
+    <p style="margin-top:14px">I'm Angus and I've been scripting for Roblox for more than 6 years. I write gameplay code, mostly combat, enemy AI and character movement. If your idea isn't something I can do well, I'll say so.</p>
   </div>
 </div></section>
 
@@ -529,7 +541,7 @@ h1.innerHTML=words.map((w,i)=>'<span class="w" aria-hidden="true"><span style="-
 document.querySelectorAll(".hero .wrap>div:first-child>*").forEach((el,i)=>el.style.setProperty("--n",i));
 
 /* reveal on scroll */
-const sel=".head,.row,.r,.plan,.how,.codewrap>div,.about>*,.contact>*,.note,.sub2";
+const sel=".head,.row,.r,.plan,.cert,.how,.codewrap>div,.about>*,.contact>*,.note,.sub2";
 const seen=new Map();
 document.querySelectorAll(sel).forEach(el=>{
   const p=el.parentElement,i=seen.get(p)||0;seen.set(p,i+1);
