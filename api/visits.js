@@ -6,10 +6,13 @@ const REDIS_URL = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_
 const REDIS_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
 const KEY = "visitors";
 
-async function redis(command) {
-  const res = await fetch(`${REDIS_URL}/${encodeURIComponent(command)}`, {
-    headers: { Authorization: `Bearer ${REDIS_TOKEN}` },
-  });
+async function redis(op, key) {
+  const res = await fetch(
+    `${REDIS_URL}/${encodeURIComponent(op)}/${encodeURIComponent(key)}`,
+    {
+      headers: { Authorization: `Bearer ${REDIS_TOKEN}` },
+    }
+  );
   if (!res.ok) throw new Error("redis " + res.status);
   const data = await res.json();
   return data.result;
@@ -44,7 +47,7 @@ module.exports = async (req, res) => {
 
   try {
     const rawCount =
-      req.method === "POST" ? await redis(`incr/${KEY}`) : await redis(`get/${KEY}`);
+      req.method === "POST" ? await redis("incr", KEY) : await redis("get", KEY);
     return res.status(200).json({ count: Number(rawCount) || 0 });
   } catch (err) {
     return res.status(502).json({ error: "storage error" });
