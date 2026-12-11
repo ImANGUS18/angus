@@ -1,39 +1,46 @@
-// Visitor counter for angusmontana.vercel.app
-// GET  /api/visits  -> returns the current count
-// POST /api/visits  -> adds one visitor and returns the new count
+const { createHash } = require("crypto");
 
 const REDIS_URL = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
 const REDIS_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
 const KEY = "visitors";
+const VISITOR_TTL_SECONDS = 86400;
 
-async function redis(op, key) {
-  const res = await fetch(
-    `${REDIS_URL}/${encodeURIComponent(op)}/${encodeURIComponent(key)}`,
-    {
-      headers: { Authorization: `Bearer ${REDIS_TOKEN}` },
-    }
-  );
-  if (!res.ok) throw new Error("redis " + res.status);
-  const data = await res.json();
+async function redis(...parts) {
+  const base = REDIS_URL.replace(/\/$/, "");
+  const url = base + "/" + parts.map((part) => encodeURIComponent(String(part))).join("/");
+  const response = await fetch(url, {
+    headers: { Authorization: "Bearer " + REDIS_TOKEN },
+  });
+  if (!response.ok) throw new Error("redis " + response.status);
+  const data = await response.json();
+  if (data.error) throw new Error("redis command failed");
   return data.result;
 }
 
 function isSameOrigin(req) {
   const origin = req.headers.origin;
-  if (!origin) return true;
+  const host = req.headers.host;
+  if (!origin || !host || req.headers["sec-fetch-site"] === "cross-site") return false;
   try {
-    const originHost = new URL(origin).hostname;
-    const expectedHost = (req.headers.host || "").split(":")[0];
-    return originHost === expectedHost;
+    return new URL(origin).host.toLowerCase() === String(host).toLowerCase();
   } catch {
     return false;
   }
 }
 
+function visitorKey(req) {
+  const ip = req.headers["x-real-ip"] ||
+    String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() ||
+    "unknown";
+  return "visitor:" + createHash("sha256").update(String(ip)).digest("hex").slice(0, 32);
+}
+
 module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
+  res.setHeader("X-Content-Type-Options", "nosniff");
 
   if (req.method !== "GET" && req.method !== "POST") {
+    res.setHeader("Allow", "GET, POST");
     return res.status(405).json({ error: "method not allowed" });
   }
 
@@ -46,10 +53,15 @@ module.exports = async (req, res) => {
   }
 
   try {
-    const rawCount =
-      req.method === "POST" ? await redis("incr", KEY) : await redis("get", KEY);
+    if (req.method === "POST") {
+      // Count a visitor once per IP per 24 hours, even if a client clears sessionStorage.
+      const firstVisit = await redis("set", visitorKey(req), "1", "ex", VISITOR_TTL_SECONDS, "nx");
+      if (firstVisit === "OK") await redis("incr", KEY);
+    }
+
+    const rawCount = await redis("get", KEY);
     return res.status(200).json({ count: Number(rawCount) || 0 });
-  } catch (err) {
+  } catch {
     return res.status(502).json({ error: "storage error" });
   }
 };
