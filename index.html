@@ -131,6 +131,9 @@ pre .k{color:#ff8b90}pre .c{color:#7d879b}
 .cert h3{font-size:clamp(2rem,5vw,3.2rem);font-weight:800}
 .cert p{margin:4px 0 0;color:var(--muted);font-size:1.1rem}
 .cert .where{font:700 1rem "Bricolage Grotesque",sans-serif;color:var(--accent-text)}
+.cert{grid-template-columns:minmax(0,1fr) 104px auto;align-items:center}
+.cert-logo{width:100%;height:88px;object-fit:contain;display:block;padding:8px;background:var(--bg2);border:1px solid var(--line);border-radius:10px}
+@media(max-width:759px){.cert{grid-template-columns:minmax(0,1fr) 76px;gap:8px 16px}.cert-logo{grid-column:2;grid-row:1 / span 2;height:76px}.cert .where{grid-column:1;grid-row:2}}
 .langs a{text-decoration:underline;text-underline-offset:3px;color:var(--text)}
 
 /* reviews */
@@ -289,11 +292,11 @@ html.tt,html.tt *:not(.ic){transition:background-color .4s,color .4s,border-colo
 <div class="marq" aria-label="Tools and techniques I use"><div class="track"><ul><li>Luau</li><li>Roblox Studio</li><li>Team Create</li><li>Rojo</li><li>Git</li><li>Blender</li><li>DataStores</li><li>Raycasting</li><li>PathfindingService</li><li>Webhooks</li></ul><ul aria-hidden="true"><li>Luau</li><li>Roblox Studio</li><li>Team Create</li><li>Rojo</li><li>Git</li><li>Blender</li><li>DataStores</li><li>Raycasting</li><li>PathfindingService</li><li>Webhooks</li></ul></div></div>
 
 <section id="certificates"><div class="wrap">
-  <div class="head"><h2>Certificates</h2><p>Three certificates, from Google, UDE and Kodland. Ask me for the files if you want to check them.</p></div>
+  <div class="head"><h2>Certificates</h2><p>Training in web design, backend development, cybersecurity and Python. The certificate images are shown below.</p></div>
   <div>
-    <div class="cert"><div><h3>Google</h3><p>Web Design and Backend</p></div><span class="where">Certificate, Spain</span></div>
-    <div class="cert"><div><h3>UDE</h3><p>Cyber Analyst</p></div><span class="where">Certificate, Uruguay</span></div>
-    <div class="cert"><div><h3>Kodland</h3><p>Python Advanced</p></div><span class="where">Certificate, Russia</span></div>
+    <article class="cert"><div><h3>Google</h3><p>Web Design and Backend</p></div><img class="cert-logo" src="Google.png" alt="Google certificate" width="104" height="88" loading="lazy" decoding="async"><span class="where">Certificate, Spain</span></article>
+    <article class="cert"><div><h3>UDE</h3><p>Cyber Analyst</p></div><img class="cert-logo" src="UDE.png" alt="UDE Cyber Analyst certificate" width="104" height="88" loading="lazy" decoding="async"><span class="where">Certificate, Uruguay</span></article>
+    <article class="cert"><div><h3>Kodland</h3><p>Python Advanced</p></div><img class="cert-logo" src="Kodland.png" alt="Kodland Python Advanced certificate" width="104" height="88" loading="lazy" decoding="async"><span class="where">Certificate, Russia</span></article>
   </div>
 </div></section>
 
@@ -380,9 +383,9 @@ html.tt,html.tt *:not(.ic){transition:background-color .4s,color .4s,border-colo
     <div class="plan"><h3>Medium</h3><p>One system from start to finish, like enemy AI, a combat module, a round system or an inventory.</p><div class="pr">$50 to $90</div></div>
     <div class="plan"><h3>Large</h3><p>Several connected systems, or work inside a big existing codebase.</p><div class="pr">From $120</div></div>
     <div class="plan"><h3>Hourly</h3><p>Changes after delivery, code review, debugging your own scripts.</p><div class="pr">$30 / hour</div></div>
-    <div class="plan"><h3>Monthly</h3><p>About 30 hours a month reserved for a game that's live, with priority replies.</p><div class="pr">From $800 / month</div></div>
+    <div class="plan"><h3>Monthly</h3><p>About 30 reserved hours per month for a live game, with priority replies. That is roughly $26.67 per reserved hour.</p><div class="pr">From $800 / month</div></div>
   </div>
-  <p class="note">In Robux it comes to roughly 265 Robux per dollar. I'll give you the exact amount to set when we agree the price.</p>
+  <p class="note">In Robux it comes to roughly 265 Robux per dollar. I'll confirm the exact amount in writing before work starts. Monthly work covers the agreed 30-hour allocation; extra work is quoted separately.</p>
 </div></section>
 
 <section id="terms" class="alt"><div class="wrap">
@@ -465,7 +468,6 @@ html.tt,html.tt *:not(.ic){transition:background-color .4s,color .4s,border-colo
 <a class="btn red float" href="https://discord.com/users/1400581855006429358" target="_blank" rel="noopener noreferrer">Discord</a>
 
 <script>
-const FORM_ENDPOINT="https://discord.com/api/webhooks/1532851202709258362/U0FW_L3fKITSMqQL72jQLNslpztWagb4jIcoDkGk5tm9V5FPY6iXxR2C2FLuRbWupz0e";
 const DISCORD_URL="https://discord.com/users/1400581855006429358";
 const $=s=>document.querySelector(s);
 $("#year").textContent=new Date().getFullYear();
@@ -486,49 +488,47 @@ document.querySelectorAll(".video").forEach(v=>{
   v.appendChild(b);
 });
 
-/* Form */
+/* Form: requests go through the same-origin server endpoint. */
 const msg=$("#msg");
 const say=(m,type)=>{msg.hidden=false;msg.className=type;msg.textContent=m};
 $("#budget").addEventListener("input",e=>e.target.removeAttribute("aria-invalid"));
 $("#form").addEventListener("submit",async e=>{
   e.preventDefault();
-  if($("#site").value)return;
-  const d={discord:$("#discord").value.trim(),service:$("#service").value,budget:$("#budget").value.trim(),description:$("#description").value.trim()};
-  if(d.discord.length<2||!d.service||!d.budget||d.description.length<20)return say("Fill in every field. The description needs at least 20 characters.","err");
-  const num=d.budget.replace(/,/g,"").match(/\d+(\.\d+)?/);
-  if(!num||+num[0]<=0){$("#budget").setAttribute("aria-invalid","true");$("#budget").focus();return say("The budget must include a number, for example 50 or 20k Robux.","err")}
-  if(!$("#agree").checked)return say("Tick the box to confirm you've read the terms.","err");
-  try{if(Date.now()-(+localStorage.getItem("lastSend")||0)<60000)return say("Wait a minute before sending another request.","err")}catch(_){}
-  const text="Commission request\nDiscord: "+d.discord+"\nService: "+d.service+"\nBudget: "+d.budget+"\nDetails: "+d.description;
+  const d={
+    discord:$("#discord").value.trim(),
+    service:$("#service").value,
+    budget:$("#budget").value.trim(),
+    description:$("#description").value.trim(),
+    termsAccepted:$("#agree").checked,
+    website:$("#site").value.trim()
+  };
+  if(d.website)return;
+  if(d.discord.length<2||!d.service||!d.budget||d.description.length<20)
+    return say("Fill in every field. The description needs at least 20 characters.","err");
+  const budgetPattern=/^(?:usd\\s*)?\\$?\\s*\\d+(?:[.,]\\d{1,2})?\\s*k?\\s*(?:usd|us\\$|robux|r\\$)?$/i;
+  if(!budgetPattern.test(d.budget)){
+    $("#budget").setAttribute("aria-invalid","true");$("#budget").focus();
+    return say("Use a clear budget, for example $50 USD or 20k Robux.","err");
+  }
+  if(!d.termsAccepted)return say("Tick the box to confirm you've read the terms.","err");
   const btn=$("#send");btn.disabled=true;btn.textContent="Sending…";
   try{
-    if(FORM_ENDPOINT){
-      const r=await fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
-        username:"Portfolio",
-        allowed_mentions:{parse:[]},
-        embeds:[{
-          title:"New commission request",
-          color:0xd9363c,
-          fields:[
-            {name:"Discord",value:d.discord,inline:true},
-            {name:"Service",value:d.service,inline:true},
-            {name:"Budget",value:d.budget,inline:true},
-            {name:"Details",value:d.description.slice(0,1000)},
-            {name:"Terms",value:"Accepted"}
-          ],
-          timestamp:new Date().toISOString()
-        }]
-      })});
-      if(!r.ok)throw 0;
-      try{localStorage.setItem("lastSend",Date.now())}catch(_){}
-      say("Request sent. I'll reply within a day.","ok");e.target.reset();
-    }else{
-      try{await navigator.clipboard.writeText(text)}catch(_){}
-      say("Your request is copied. Paste it in a Discord message to me.","ok");
-      window.open(DISCORD_URL,"_blank","noopener");
-    }
-  }catch(_){say("The request couldn't be sent. Try again or message me on Discord.","err")}
-  btn.disabled=false;btn.textContent="Send request";
+    const r=await fetch("/api/contact",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      credentials:"same-origin",
+      body:JSON.stringify(d)
+    });
+    if(r.status===429)throw new Error("rate");
+    if(!r.ok)throw new Error("send");
+    say("Request sent. I'll reply within a day.","ok");
+    e.target.reset();
+  }catch(err){
+    if(err.message==="rate")say("Too many requests. Please wait a few minutes before trying again.","err");
+    else say("The request couldn't be sent. Try again or message me on Discord.","err");
+  }finally{
+    btn.disabled=false;btn.textContent="Send request";
+  }
 });
 
 /* Visitor counter: counts once per browser session via /api/visits */
