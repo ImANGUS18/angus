@@ -131,9 +131,10 @@ pre .k{color:#ff8b90}pre .c{color:#7d879b}
 .cert h3{font-size:clamp(2rem,5vw,3.2rem);font-weight:800}
 .cert p{margin:4px 0 0;color:var(--muted);font-size:1.1rem}
 .cert .where{font:700 1rem "Bricolage Grotesque",sans-serif;color:var(--accent-text)}
-.cert{grid-template-columns:minmax(0,1fr) 104px auto;align-items:center}
-.cert-logo{width:100%;height:88px;object-fit:contain;display:block;padding:8px;background:var(--bg2);border:1px solid var(--line);border-radius:10px}
-@media(max-width:759px){.cert{grid-template-columns:minmax(0,1fr) 76px;gap:8px 16px}.cert-logo{grid-column:2;grid-row:1 / span 2;height:76px}.cert .where{grid-column:1;grid-row:2}}
+.cert{grid-template-columns:minmax(0,1fr) 180px auto;align-items:center}
+.cert-preview{display:block;width:100%;height:120px;padding:8px;background:var(--bg2);border:1px solid var(--line);border-radius:10px}
+.cert-logo{width:100%;height:100%;object-fit:contain;display:block}
+@media(max-width:759px){.cert{grid-template-columns:minmax(0,1fr) 112px;gap:8px 16px}.cert-preview{grid-column:2;grid-row:1 / span 2;height:96px}.cert .where{grid-column:1;grid-row:2}}
 .langs a{text-decoration:underline;text-underline-offset:3px;color:var(--text)}
 
 /* reviews */
@@ -294,9 +295,9 @@ html.tt,html.tt *:not(.ic){transition:background-color .4s,color .4s,border-colo
 <section id="certificates"><div class="wrap">
   <div class="head"><h2>Certificates</h2><p>Training in web design, backend development, cybersecurity and Python. The certificate images are shown below.</p></div>
   <div>
-    <article class="cert"><div><h3>Google</h3><p>Web Design and Backend</p></div><img class="cert-logo" src="Google.png" alt="Google certificate" width="104" height="88" loading="lazy" decoding="async"><span class="where">Certificate, Spain</span></article>
-    <article class="cert"><div><h3>UDE</h3><p>Cyber Analyst</p></div><img class="cert-logo" src="UDE.png" alt="UDE Cyber Analyst certificate" width="104" height="88" loading="lazy" decoding="async"><span class="where">Certificate, Uruguay</span></article>
-    <article class="cert"><div><h3>Kodland</h3><p>Python Advanced</p></div><img class="cert-logo" src="Kodland.png" alt="Kodland Python Advanced certificate" width="104" height="88" loading="lazy" decoding="async"><span class="where">Certificate, Russia</span></article>
+    <article class="cert"><div><h3>Google</h3><p>Web Design and Backend</p></div><a class="cert-preview" href="Google.png" target="_blank" rel="noopener noreferrer" aria-label="Open Google certificate"><img class="cert-logo" src="Google.png" alt="Google certificate" width="180" height="120" loading="lazy" decoding="async"></a><span class="where">Certificate, Spain</span></article>
+    <article class="cert"><div><h3>UDE</h3><p>Cyber Analyst</p></div><a class="cert-preview" href="UDE.png" target="_blank" rel="noopener noreferrer" aria-label="Open UDE Cyber Analyst certificate"><img class="cert-logo" src="UDE.png" alt="UDE Cyber Analyst certificate" width="180" height="120" loading="lazy" decoding="async"></a><span class="where">Certificate, Uruguay</span></article>
+    <article class="cert"><div><h3>Kodland</h3><p>Python Advanced</p></div><a class="cert-preview" href="Kodland.png" target="_blank" rel="noopener noreferrer" aria-label="Open Kodland Python Advanced certificate"><img class="cert-logo" src="Kodland.png" alt="Kodland Python Advanced certificate" width="180" height="120" loading="lazy" decoding="async"></a><span class="where">Certificate, Russia</span></article>
   </div>
 </div></section>
 
