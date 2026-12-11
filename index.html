@@ -457,7 +457,7 @@ html.tt,html.tt *:not(.ic){transition:background-color .4s,color .4s,border-colo
     <label>Your Discord username<input id="discord" maxlength="100" autocomplete="off" required></label>
     <label>What do you need?<select id="service" required><option value="">Choose one</option><option>Combat</option><option>Enemy AI</option><option>Movement</option><option>Backend / data</option><option>UI</option><option>Something else</option></select></label>
     <label>Estimated budget (USD or Robux)<input id="budget" maxlength="120" placeholder="$50 USD or 20k Robux" required></label>
-    <label>Describe your idea<textarea id="description" rows="5" maxlength="2000" required></textarea></label>
+    <label>Describe your idea<textarea id="description" rows="5" maxlength="1000" required></textarea></label>
     <div class="hp" aria-hidden="true"><label>Leave empty<input id="site" tabindex="-1" autocomplete="off"></label></div>
     <label class="agree"><input type="checkbox" id="agree" required><span>I've read the <a href="#terms">terms of service</a>.</span></label>
     <div id="msg" role="status" aria-live="polite" aria-atomic="true" hidden></div>
@@ -504,7 +504,7 @@ document.querySelectorAll(".video").forEach(v=>{
 /* Form: requests go through the same-origin server endpoint. */
 const msg=$("#msg");
 const say=(m,type)=>{msg.hidden=false;msg.className=type;msg.textContent=m};
-$("#budget").addEventListener("input",e=>e.target.removeAttribute("aria-invalid"));
+["#discord","#service","#budget","#description","#agree"].forEach(s=>$(s).addEventListener(s==="#service"||s==="#agree"?"change":"input",()=>$(s).removeAttribute("aria-invalid")));
 $("#form").addEventListener("submit",async e=>{
   e.preventDefault();
   const d={
@@ -516,8 +516,14 @@ $("#form").addEventListener("submit",async e=>{
     website:$("#site").value.trim()
   };
   if(d.website)return;
-  if(d.discord.length<2||!d.service||!d.budget||d.description.length<20)
-    return say("Fill in every field. The description needs at least 20 characters.","err");
+  const invalid=(selector,message)=>{
+    const field=$(selector);field.setAttribute("aria-invalid","true");field.focus();say(message,"err");return false;
+  };
+  if(d.discord.length<2)return invalid("#discord","Enter a Discord username with at least 2 characters.");
+  if(!d.service)return invalid("#service","Choose the type of work you need.");
+  if(!d.budget)return invalid("#budget","Enter your estimated budget.");
+  if(d.description.length<20)return invalid("#description","Please describe your idea in at least 20 characters.");
+  if(!d.termsAccepted)return invalid("#agree","Tick the box to confirm you've read the terms.");
   const budgetPattern=/^(?:usd\s*)?\$?\s*\d+(?:[.,]\d{1,2})?\s*k?\s*(?:usd|us\$|robux|r\$)?$/i;
   if(!budgetPattern.test(d.budget)){
     $("#budget").setAttribute("aria-invalid","true");$("#budget").focus();
