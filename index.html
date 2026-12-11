@@ -505,7 +505,7 @@ $("#form").addEventListener("submit",async e=>{
   if(d.website)return;
   if(d.discord.length<2||!d.service||!d.budget||d.description.length<20)
     return say("Fill in every field. The description needs at least 20 characters.","err");
-  const budgetPattern=/^(?:usd\\s*)?\\$?\\s*\\d+(?:[.,]\\d{1,2})?\\s*k?\\s*(?:usd|us\\$|robux|r\\$)?$/i;
+  const budgetPattern=/^(?:usd\s*)?\$?\s*\d+(?:[.,]\d{1,2})?\s*k?\s*(?:usd|us\$|robux|r\$)?$/i;
   if(!budgetPattern.test(d.budget)){
     $("#budget").setAttribute("aria-invalid","true");$("#budget").focus();
     return say("Use a clear budget, for example $50 USD or 20k Robux.","err");
