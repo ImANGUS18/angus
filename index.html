@@ -12,6 +12,8 @@
 <meta property="og:title" content="AngusMontana | Roblox Gameplay &amp; Systems Programmer">
 <meta property="og:description" content="Custom Roblox gameplay systems in modular Luau: combat, enemy AI, weapons and movement. 6+ years of experience. Taking commissions of all sizes.">
 <meta property="og:url" content="https://angusmontana.vercel.app/">
+<link rel="canonical" href="https://angusmontana.vercel.app/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"AngusMontana","jobTitle":"Roblox Gameplay & Systems Programmer","url":"https://angusmontana.vercel.app/","knowsAbout":["Roblox gameplay programming","Luau","Combat systems","Enemy AI","Weapon systems","Character movement"]}</script>
 <meta property="og:image" content="https://angusmontana.vercel.app/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -318,6 +320,7 @@ html.tt,html.tt *:not(.ic){transition:background-color .4s,color .4s,border-colo
       <p><b>Overview:</b> A melee framework built around responsive player feedback while keeping damage decisions on the server.</p>
       <p><b>Key features:</b> Attacks, blocks and hit reactions; raycast-based hit detection; configurable damage and timings; invulnerability windows; and lag compensation.</p>
       <p><b>My contribution:</b> Luau gameplay logic, hit validation and configurable combat behavior.</p>
+      <a class="btn ghost project-cta" href="#contact" data-project-service="Combat">Discuss a combat system</a>
     </div>
   </article>
 
@@ -328,6 +331,7 @@ html.tt,html.tt *:not(.ic){transition:background-color .4s,color .4s,border-colo
       <p><b>Overview:</b> A configurable first-person weapon framework designed to make adding and balancing weapons straightforward.</p>
       <p><b>Key features:</b> Viewmodel, procedural sway, per-weapon recoil and spread, configurable ammo, reload and fire rate, plus server-side shot validation using raycasts.</p>
       <p><b>My contribution:</b> Weapon scripting, configurable behavior and server-side shot checks.</p>
+      <a class="btn ghost project-cta" href="#contact" data-project-service="Weapons">Discuss a weapon system</a>
     </div>
   </article>
 
@@ -338,6 +342,7 @@ html.tt,html.tt *:not(.ic){transition:background-color .4s,color .4s,border-colo
       <p><b>Overview:</b> A procedural character controller focused on expressive movement and traversal.</p>
       <p><b>Key features:</b> Head motion, inverse kinematics, wall climbing with ledge detection, and dashes with cooldowns. Movement responds to terrain and character speed.</p>
       <p><b>My contribution:</b> Client-side movement controller and gameplay logic.</p>
+      <a class="btn ghost project-cta" href="#contact" data-project-service="Movement">Discuss a movement system</a>
     </div>
   </article>
 </div></section>
@@ -455,7 +460,7 @@ html.tt,html.tt *:not(.ic){transition:background-color .4s,color .4s,border-colo
   </div>
   <form id="form" aria-label="Commission request form" novalidate>
     <label>Your Discord username<input id="discord" maxlength="100" autocomplete="off" required></label>
-    <label>What do you need?<select id="service" required><option value="">Choose one</option><option>Combat</option><option>Enemy AI</option><option>Movement</option><option>Backend / data</option><option>UI</option><option>Something else</option></select></label>
+    <label>What do you need?<select id="service" required><option value="">Choose one</option><option>Combat</option><option>Weapons</option><option>Enemy AI</option><option>Movement</option><option>Backend / data</option><option>UI</option><option>Something else</option></select></label>
     <label>Estimated budget (USD or Robux)<input id="budget" maxlength="120" placeholder="$50 USD or 20k Robux" required></label>
     <label>Describe your idea<textarea id="description" rows="5" maxlength="1000" required></textarea></label>
     <div class="hp" aria-hidden="true"><label>Leave empty<input id="site" tabindex="-1" autocomplete="off"></label></div>
@@ -474,7 +479,7 @@ html.tt,html.tt *:not(.ic){transition:background-color .4s,color .4s,border-colo
 </div></footer>
 
 <div class="visits" id="visits" aria-live="polite">
-  <span>Visitors</span>
+  <span>Visits · 24h dedup.</span>
   <b id="visit-count">--</b>
 </div>
 
@@ -499,6 +504,14 @@ document.querySelectorAll(".video").forEach(v=>{
     v.replaceChildren(f);
   };
   v.appendChild(b);
+});
+
+/* Project CTAs preselect the relevant commission type. */
+document.querySelectorAll(".project-cta").forEach(link=>{
+  link.addEventListener("click",()=>{
+    const service=$("#service");
+    service.value=link.dataset.projectService;
+  });
 });
 
 /* Form: requests go through the same-origin server endpoint. */
