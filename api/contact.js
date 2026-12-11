@@ -10,7 +10,7 @@ const ALLOWED_SERVICES = new Set([
 ]);
 
 async function redis(...parts) {
-  const base = REDIS_URL.replace(/\\/$/, "");
+  const base = REDIS_URL.replace(/\/$/, "");
   const url = base + "/" + parts.map((part) => encodeURIComponent(String(part))).join("/");
   const response = await fetch(url, {
     headers: { Authorization: "Bearer " + REDIS_TOKEN },
@@ -83,7 +83,7 @@ module.exports = async (req, res) => {
     budget: clean(body.budget, 120),
     description: clean(body.description, 1000),
   };
-  const budgetPattern = /^(?:usd\\s*)?\\$?\\s*\\d+(?:[.,]\\d{1,2})?\\s*k?\\s*(?:usd|us\\$|robux|r\\$)?$/i;
+  const budgetPattern = /^(?:usd\s*)?\$?\s*\d+(?:[.,]\d{1,2})?\s*k?\s*(?:usd|us\$|robux|r\$)?$/i;
 
   if (data.discord.length < 2 || !ALLOWED_SERVICES.has(data.service) ||
       !budgetPattern.test(data.budget) || data.description.length < 20 ||
