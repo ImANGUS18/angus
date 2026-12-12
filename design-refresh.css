@@ -88,7 +88,6 @@ input:focus,select:focus,textarea:focus{outline:1px solid var(--accent);outline-
 .agree input{accent-color:var(--accent)}
 #msg{border-radius:2px}
 footer{border-color:var(--line);padding-bottom:48px}
-.visits{display:none}
 .float{border-radius:2px}
 .plan:hover,.cert:hover{background:transparent;padding-left:0;box-shadow:none}
 .r:hover{transform:none;border-color:var(--line)}
@@ -108,7 +107,6 @@ footer{border-color:var(--line);padding-bottom:48px}
   .bar,header.sc .bar{min-height:64px}
   nav{margin-inline:-20px;padding-inline:16px}
   .hero h1{max-width:12ch}
-  .visits{display:none}
   .r:nth-child(odd){border-right:0}
 }
 @media(max-width:759px){
