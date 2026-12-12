@@ -1,16 +1,16 @@
 /* Angus portfolio refresh — editorial, warm, technical. */
 :root{
-  --bg:#111815;--bg2:#19231e;--text:#f2eee5;--muted:#a7b2a7;--line:#344239;
-  --accent:#d17b52;--accent-text:#e69a70;--ok:#8db49a;color-scheme:dark;
+  --bg:#141416;--bg2:#1e1d20;--text:#eee9e4;--muted:#aaa2a0;--line:#393437;
+  --accent:#a83b40;--accent-text:#d36b70;--ok:#8ca58f;color-scheme:dark;
 }
 :root[data-theme=light]{
-  --bg:#f1efe7;--bg2:#e8e5da;--text:#202820;--muted:#5d695e;--line:#d2d1c5;
-  --accent:#a84f31;--accent-text:#98482d;color-scheme:light;
+  --bg:#f2efeb;--bg2:#e8e3df;--text:#272324;--muted:#6d6261;--line:#d4cbc8;
+  --accent:#9d3038;--accent-text:#a23a40;color-scheme:light;
 }
 @media(prefers-color-scheme:light){
   :root:not([data-theme]){
-    --bg:#f1efe7;--bg2:#e8e5da;--text:#202820;--muted:#5d695e;--line:#d2d1c5;
-    --accent:#a84f31;--accent-text:#98482d;color-scheme:light;
+    --bg:#f2efeb;--bg2:#e8e3df;--text:#272324;--muted:#6d6261;--line:#d4cbc8;
+    --accent:#9d3038;--accent-text:#a23a40;color-scheme:light;
   }
 }
 html{scroll-padding-top:88px}
@@ -49,7 +49,7 @@ nav a::after{height:1px;bottom:2px}
 .years b{color:var(--accent-text)}
 .status{font-size:.9rem;letter-spacing:.015em}
 .stage{position:relative}
-.video{border:0;background:#080d0a;outline:1px solid var(--line);outline-offset:7px}
+.video{border:0;background:#111012;outline:1px solid var(--line);outline-offset:7px}
 .play span{border-radius:2px;clip-path:none;width:58px;height:58px;margin:-29px 0 0 -29px}
 .caption{margin-top:22px;max-width:52ch;line-height:1.65}
 .marq{border-block-color:var(--line);padding-block:16px;overflow-x:auto}
@@ -61,7 +61,7 @@ nav a::after{height:1px;bottom:2px}
 .row .video{outline-offset:5px}
 .row h3{font-size:clamp(1.45rem,2.4vw,1.9rem)}
 .codewrap{gap:clamp(28px,5vw,64px)}
-pre{background:#0c120f;border-color:#344239;border-radius:2px;padding:clamp(18px,3vw,28px);font-size:.82rem}
+pre{background:#171517;border-color:#393437;border-radius:2px;padding:clamp(18px,3vw,28px);font-size:.82rem}
 .cert{border-color:var(--line);padding-block:34px}
 .cert h3{font-size:clamp(1.8rem,4vw,2.8rem)}
 .cert-preview{border-radius:2px;background:var(--bg);border-color:var(--line)}
