@@ -52,9 +52,9 @@ nav a::after{height:1px;bottom:2px}
 .video{border:0;background:#111012;outline:1px solid var(--line);outline-offset:7px}
 .play span{border-radius:2px;clip-path:none;width:58px;height:58px;margin:-29px 0 0 -29px}
 .caption{margin-top:22px;max-width:52ch;line-height:1.65}
-.marq{border-block-color:var(--line);padding-block:16px;overflow-x:auto}
-.track{animation:none!important;width:max-content}
-.track ul+ul{display:none!important}
+.marq{border-block-color:var(--line);padding-block:16px;overflow:hidden}
+.track{width:max-content;will-change:transform}
+.track ul+ul{display:flex}
 .track li{font-size:1rem;font-weight:600;color:var(--muted)}
 .track li::after{width:5px;height:5px;background:var(--accent);margin-inline:24px}
 .row{padding-block:clamp(34px,5vw,58px);gap:clamp(28px,5vw,64px)}
@@ -93,14 +93,13 @@ footer{border-color:var(--line);padding-bottom:48px}
 .plan:hover,.cert:hover{background:transparent;padding-left:0;box-shadow:none}
 .r:hover{transform:none;border-color:var(--line)}
 .anim .w>span,.anim .hero .wrap>div:first-child>:not(h1),.anim .hero .stage,
-.anim .stage .video,.anim .float,.anim .rv,.anim .row .video,.anim pre,
-.anim .track{animation:none!important;transition:none!important}
+.anim .stage .video,.anim .float,.anim .rv,.anim .row .video,.anim pre{animation:none!important;transition:none!important}
 .anim .rv{opacity:1!important;translate:none!important}
 .anim .row .video{clip-path:none!important}
 .anim pre{clip-path:none!important}
 .anim pre code::after{display:none}
-.anim .marq{overflow-x:auto}
-.anim .track ul+ul{display:none!important}
+.anim .marq{overflow:hidden}
+.anim .track ul+ul{display:flex!important}
 @media(hover:hover){
   .btn:hover{transform:translateY(-1px)}
   .r:hover{transform:none}
