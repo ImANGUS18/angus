@@ -14,6 +14,7 @@ async function redis(...parts) {
   const url = base + "/" + parts.map((part) => encodeURIComponent(String(part))).join("/");
   const response = await fetch(url, {
     headers: { Authorization: "Bearer " + REDIS_TOKEN },
+    signal: AbortSignal.timeout(5000),
   });
   if (!response.ok) throw new Error("Redis request failed");
   const payload = await response.json();
@@ -71,10 +72,12 @@ module.exports = async (req, res) => {
     return res.status(503).json({ error: "service_not_configured" });
   }
 
+  if (!/^application\/json(?:\s*;|$)/i.test(req.headers["content-type"] || "")) return res.status(415).json({error:"unsupported_media_type"});
   const contentLength = Number(req.headers["content-length"] || 0);
   if (contentLength > 8192) return res.status(413).json({ error: "payload_too_large" });
 
   const body = req.body && typeof req.body === "object" ? req.body : {};
+  if (Buffer.byteLength(JSON.stringify(body), "utf8") > 8192) return res.status(413).json({error:"payload_too_large"});
   if (clean(body.website, 200)) return res.status(200).json({ ok: true });
 
   const data = {
@@ -93,8 +96,7 @@ module.exports = async (req, res) => {
 
   try {
     const rateKey = "portfolio:contact:" + getClientKey(req);
-    const count = Number(await redis("incr", rateKey));
-    if (count === 1) await redis("expire", rateKey, WINDOW_SECONDS);
+    const count = Number(await redis("eval", "local n=redis.call('INCR',KEYS[1]); if n==1 or redis.call('TTL',KEYS[1])<0 then redis.call('EXPIRE',KEYS[1],ARGV[1]) end; return n", 1, rateKey, WINDOW_SECONDS));
     if (!Number.isFinite(count) || count > MAX_REQUESTS) {
       return res.status(429).json({ error: "rate_limited" });
     }
@@ -105,6 +107,7 @@ module.exports = async (req, res) => {
   try {
     const response = await fetch(WEBHOOK_URL, {
       method: "POST",
+      signal: AbortSignal.timeout(8000),
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         username: "Portfolio",

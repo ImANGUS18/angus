@@ -10,6 +10,7 @@ async function redis(...parts) {
   const url = base + "/" + parts.map((part) => encodeURIComponent(String(part))).join("/");
   const response = await fetch(url, {
     headers: { Authorization: "Bearer " + REDIS_TOKEN },
+    signal: AbortSignal.timeout(5000),
   });
   if (!response.ok) throw new Error("redis " + response.status);
   const data = await response.json();
@@ -55,8 +56,7 @@ module.exports = async (req, res) => {
   try {
     if (req.method === "POST") {
       // Count a visitor once per IP per 24 hours, even if a client clears sessionStorage.
-      const firstVisit = await redis("set", visitorKey(req), "1", "ex", VISITOR_TTL_SECONDS, "nx");
-      if (firstVisit === "OK") await redis("incr", KEY);
+      await redis("eval", "if redis.call('SET',KEYS[1],'1','EX',ARGV[1],'NX') then return redis.call('INCR',KEYS[2]) end; return 0", 2, visitorKey(req), KEY, VISITOR_TTL_SECONDS);
     }
 
     const rawCount = await redis("get", KEY);
