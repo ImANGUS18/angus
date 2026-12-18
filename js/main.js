@@ -77,12 +77,24 @@ $("#form").addEventListener("submit",async e=>{
   }
 });
 
-/* Anonymous visit count, only after the visitor opts in. */
-try{if(localStorage.getItem("angus_analytics")==="yes"){fetch("/api/visits",{method:"POST",cache:"no-store"}).catch(()=>{});}}catch(_){}
+/* Show aggregate visits to everyone; record only after consent. */
+let visitCounted=false;
+async function refreshVisits(record=false){
+  const el=$("#visit-count");
+  try{
+    const response=await fetch("/api/visits",{method:record&&!visitCounted?"POST":"GET",cache:"no-store"});
+    if(!response.ok)throw Error("Visit count unavailable");
+    const data=await response.json();
+    if(typeof data.count==="number"){el.textContent=data.count.toLocaleString("en-US");if(record)visitCounted=true;}
+  }catch(_){el.textContent="—";}
+}
+let consent=false;
+try{consent=localStorage.getItem("angus_analytics")==="yes";}catch(_){}
+refreshVisits(consent);
 const choice=$("#analytics-choice");
 $("#analytics-settings").addEventListener("click",()=>{choice.hidden=!choice.hidden;});
 try{if(!localStorage.getItem("angus_analytics"))choice.hidden=false;}catch(_){}
-for(const [id,value] of [["#analytics-yes","yes"],["#analytics-no","no"]])$(id).addEventListener("click",()=>{try{localStorage.setItem("angus_analytics",value);}catch(_){}choice.hidden=true;if(value==="yes")fetch("/api/visits",{method:"POST",cache:"no-store"}).catch(()=>{});});
+for(const [id,value] of [["#analytics-yes","yes"],["#analytics-no","no"]])$(id).addEventListener("click",()=>{try{localStorage.setItem("angus_analytics",value);}catch(_){}choice.hidden=true;if(value==="yes")refreshVisits(true);});
 /* Theme + Motion */
 (()=>{
 const root=document.documentElement;
