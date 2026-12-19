@@ -179,3 +179,28 @@ section.alt{background:var(--bg)}section+section{border-top:1px solid var(--line
 .about>img{
   object-position:center 24%;
 }
+
+
+/* Give the four primary service areas a balanced 2x2 card layout. */
+#systems .system-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+  border:0;
+}
+#systems .system-card,
+#systems .system-card:first-child,
+#systems .system-card:last-child{
+  min-height:190px;
+  padding:clamp(22px,3vw,32px);
+  border:1px solid var(--line);
+  background:var(--bg2);
+}
+#systems .system-index{margin-bottom:22px}
+#systems .system-card p{max-width:42ch}
+@media(max-width:560px){
+  #systems .system-grid{grid-template-columns:1fr;gap:10px}
+  #systems .system-card,
+  #systems .system-card:first-child,
+  #systems .system-card:last-child{min-height:0;padding:22px}
+  #systems .system-index{margin-bottom:12px}
+}
