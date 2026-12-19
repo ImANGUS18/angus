@@ -13,7 +13,7 @@
 <meta property="og:description" content="Custom Roblox gameplay systems in modular Luau: combat, enemy AI, weapons and movement. 6+ years of experience. Taking commissions of all sizes.">
 <meta property="og:url" content="https://angusmontana.vercel.app/">
 <link rel="canonical" href="https://angusmontana.vercel.app/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"AngusMontana","jobTitle":"Roblox Gameplay & Systems Programmer","url":"https://angusmontana.vercel.app/","knowsAbout":["Roblox gameplay programming","Luau","Combat systems","Enemy AI","Weapon systems","Character movement"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"AngusMontana","jobTitle":"Roblox Gameplay & Systems Programmer","url":"https://angusmontana.vercel.app/","knowsAbout":["Roblox gameplay programming","Luau","Combat systems","Enemy AI","Weapon systems","Character movement","Cybersecurity","Secure Roblox development","RemoteEvent validation","Gameplay system security reviews"]}</script>
 <meta property="og:image" content="https://angusmontana.vercel.app/IMG_9536.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="1500">
@@ -31,7 +31,7 @@
 <div class="prog" id="prog" aria-hidden="true"></div>
 <header><div class="wrap bar">
   <a class="brand" href="#top"><img src="IMG_9536.png" alt="Angus">AngusMontana</a>
-  <nav aria-label="Main"><a href="#top">Home</a><a href="#systems">Systems</a><a href="#work">Work</a><a href="#about">About</a><a href="#code">Code</a><a href="#reviews">Reviews</a><a href="#certificates">Certificates</a><a href="#pricing">Pricing</a><a href="#terms">Terms</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Main"><a href="#top">Home</a><a href="#systems">Systems</a><a href="#security">Security</a><a href="#work">Work</a><a href="#about">About</a><a href="#code">Code</a><a href="#reviews">Reviews</a><a href="#certificates">Certificates</a><a href="#pricing">Pricing</a><a href="#terms">Terms</a><a href="#contact">Contact</a></nav>
   <button class="tbtn" id="theme" type="button" aria-label="Switch light and dark theme"><span class="ic">◐</span></button>
 </div></header>
 
@@ -41,7 +41,7 @@
     <p class="years"><b>6+ years</b> scripting for Roblox</p>
     <p class="status">Available for commissions · Usually replies within a day</p>
     <h1>I program gameplay for Roblox games.</h1>
-    <p class="sub">Most of my work is combat, enemy AI, first-person weapons and character movement. I use Luau and keep important multiplayer decisions on the server. I can build a system from scratch or work with your existing scripts.</p>
+    <p class="sub">Most of my work is combat, enemy AI, first-person weapons, character movement and security-focused Roblox development. I use Luau and keep important multiplayer decisions on the server. I can build a system from scratch or work with your existing scripts.</p>
     <div class="btns"><a class="btn red" href="#contact">Discuss your project</a><a class="btn ghost" href="#work">Explore my work</a></div>
     <p class="langs">Small tasks, individual systems and larger projects. Scope and price agreed before work starts.</p>
     <p class="langs">English and Spanish · También trabajo en español.</p>
@@ -62,7 +62,21 @@
     <article class="system-card"><span class="system-index">01 / COMBAT</span><h3>Combat &amp; weapons</h3><p>Melee frameworks, first-person weapons, hit detection, blocking, recoil and server-side validation.</p></article>
     <article class="system-card"><span class="system-index">02 / MOVEMENT</span><h3>Character movement</h3><p>Custom controllers, traversal mechanics, inverse kinematics and procedural character motion.</p></article>
     <article class="system-card"><span class="system-index">03 / AI</span><h3>AI &amp; gameplay logic</h3><p>Enemy behavior, state-driven reactions, pathfinding and the systems that connect gameplay features.</p></article>
+    <article class="system-card"><span class="system-index">04 / SECURITY</span><h3>Cybersecurity &amp; hardening</h3><p>Security-focused code reviews for Roblox systems, server/client trust boundaries, RemoteEvent validation and safer data handling.</p></article>
   </div>
+</div></section>
+
+<section id="security" class="alt"><div class="wrap">
+  <div class="head"><h2>Cybersecurity for Roblox systems</h2><p>I also offer security-focused reviews and hardening for Roblox experiences, backed by my Cyber Analyst training. The goal is to identify weaknesses in the systems being built and reduce avoidable risks before they become problems.</p></div>
+  <div class="system-grid">
+    <article class="system-card"><span class="system-index">01 / REVIEW</span><h3>Gameplay security review</h3><p>Review of client/server responsibilities, RemoteEvents and RemoteFunctions, input validation, permissions and trust boundaries.</p></article>
+    <article class="system-card"><span class="system-index">02 / HARDENING</span><h3>Exploit-surface reduction</h3><p>Server-side validation, safer handling of player data and economy-related actions, and checks against common client-side abuse patterns.</p></article>
+    <article class="system-card"><span class="system-index">03 / CODE</span><h3>Code review &amp; recommendations</h3><p>Inspect existing scripts, explain the risks found and provide practical fixes prioritized by impact and scope.</p></article>
+  </div>
+  <p class="how"><b>Included with development:</b> Every development commission of $40 or more includes a basic security review of the systems I build or modify, as relevant to the agreed scope. This is part of delivering safer gameplay code, not a full security audit of the entire game.</p>
+  <p class="note"><b>Available separately:</b> You can also commission a security review or hardening pass without hiring me to build the system. The quote depends on the size of the experience, codebase, number of connected systems, access available and depth of review required. Larger or more complex projects may need a separately scoped engagement.</p>
+  <p class="note">I focus on authorized reviews and defensive improvements for your own game or systems. I don't offer exploit development, cheats or attacks against third-party experiences.</p>
+  <a class="btn ghost" href="#contact" data-project-service="Cybersecurity">Discuss a security review</a>
 </div></section>
 
 <section id="work" class="alt"><div class="wrap">
@@ -246,7 +260,7 @@
   </div>
   <form id="form" aria-label="Commission request form" novalidate>
     <label>Your Discord username<input id="discord" maxlength="100" autocomplete="off" required></label>
-    <label>What do you need?<select id="service" required><option value="">Choose one</option><option>Combat</option><option>Weapons</option><option>Enemy AI</option><option>Movement</option><option>Backend / data</option><option>UI</option><option>Something else</option></select></label>
+    <label>What do you need?<select id="service" required><option value="">Choose one</option><option>Combat</option><option>Weapons</option><option>Enemy AI</option><option>Movement</option><option>Backend / data</option><option>Cybersecurity / security review</option><option>UI</option><option>Something else</option></select></label>
     <label>Estimated budget (USD or Robux)<input id="budget" maxlength="120" placeholder="$50 USD or 20k Robux" required></label>
     <label>Describe your idea<textarea id="description" rows="5" maxlength="1000" required></textarea></label>
     <div class="hp" aria-hidden="true"><label>Leave empty<input id="site" tabindex="-1" autocomplete="off"></label></div>
