@@ -168,3 +168,14 @@ section.alt{background:var(--bg)}section+section{border-top:1px solid var(--line
   .system-card:last-child{border-bottom:0}
   .system-index{margin-bottom:12px}
 }
+
+
+/* Consistent personal portrait across the site identity. */
+.brand img{
+  width:38px;height:38px;flex:0 0 38px;
+  object-fit:cover;object-position:center 24%;
+  border-radius:50%;border:1px solid var(--line);
+}
+.about>img{
+  object-position:center 24%;
+}
