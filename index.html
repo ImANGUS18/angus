@@ -235,7 +235,7 @@
   <form id="form" aria-label="Commission request form" novalidate>
     <label>Your Discord username<input id="discord" maxlength="100" autocomplete="off" required></label>
     <label>What do you need?<select id="service" required><option value="">Choose one</option><option>Combat</option><option>Weapons</option><option>Enemy AI</option><option>Movement</option><option>Backend / data</option><option>UI</option><option>Something else</option></select></label>
-    <label>Estimated budget (USD or Robux)<input id="budget" maxlength="120" placeholder="$50 USD or 20k Robux" required></label>
+    <label>Estimated budget (USD or Robux)<input id="budget" maxlength="120" placeholder="50–90 USD or 20k Robux" required></label>
     <label>Describe your idea<textarea id="description" rows="5" maxlength="1000" required></textarea></label>
     <div class="hp" aria-hidden="true"><label>Leave empty<input id="site" tabindex="-1" autocomplete="off"></label></div>
     <label class="agree"><input type="checkbox" id="agree" required><span>I've read the <a href="#terms">working terms</a> and <a href="/privacy.html">privacy notice</a>.</span></label>
@@ -257,6 +257,7 @@
 
 
 
+<script src="/js/budget.js" defer></script>
 <script src="/js/main.js" defer></script>
 </body>
 </html>

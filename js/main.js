@@ -51,10 +51,9 @@ $("#form").addEventListener("submit",async e=>{
   if(!d.budget)return invalid("#budget","Enter your estimated budget.");
   if(d.description.length<20)return invalid("#description","Please describe your idea in at least 20 characters.");
   if(!d.termsAccepted)return invalid("#agree","Tick the box to confirm you've read the terms.");
-  const budgetPattern=/^(?:usd\s*)?\$?\s*\d+(?:[.,]\d{1,2})?\s*k?\s*(?:usd|us\$|robux|r\$)?$/i;
-  if(!budgetPattern.test(d.budget)){
+  if(!window.isValidBudget(d.budget)){
     $("#budget").setAttribute("aria-invalid","true");$("#budget").focus();
-    return say("Use a clear budget, for example $50 USD or 20k Robux.","err");
+    return say("Enter an amount or a range in one currency, e.g. $50 USD, 50–90 USD, or 20k–30k Robux.","err");
   }
   if(!d.termsAccepted)return say("Tick the box to confirm you've read the terms.","err");
   const btn=$("#send");btn.disabled=true;btn.textContent="Sending…";

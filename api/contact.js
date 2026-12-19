@@ -1,4 +1,5 @@
 const { createHash } = require("crypto");
+const isValidBudget = require("../js/budget.js");
 
 const REDIS_URL = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
 const REDIS_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
@@ -83,13 +84,12 @@ module.exports = async (req, res) => {
   const data = {
     discord: clean(body.discord, 100),
     service: clean(body.service, 50),
-    budget: clean(body.budget, 120),
+    budget: typeof body.budget === "string" ? body.budget.trim() : "",
     description: clean(body.description, 1000),
   };
-  const budgetPattern = /^(?:usd\s*)?\$?\s*\d+(?:[.,]\d{1,2})?\s*k?\s*(?:usd|us\$|robux|r\$)?$/i;
 
   if (data.discord.length < 2 || !ALLOWED_SERVICES.has(data.service) ||
-      !budgetPattern.test(data.budget) || data.description.length < 20 ||
+      !isValidBudget(data.budget) || data.description.length < 20 ||
       body.termsAccepted !== true) {
     return res.status(400).json({ error: "invalid_request" });
   }
