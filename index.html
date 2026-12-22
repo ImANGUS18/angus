@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AngusMontana">
 <meta property="og:title" content="AngusMontana | Roblox Gameplay &amp; Systems Programmer">
-<meta property="og:description" content="Custom Roblox gameplay systems in modular Luau: combat, enemy AI, weapons and movement. 6+ years of experience. Taking commissions of all sizes.">
+<meta property="og:description" content="Roblox gameplay programmer with 6+ years of experience. Melee combat, first- and third-person gun systems, advanced movement and reactive enemy AI, built in modular Luau.">
 <meta property="og:url" content="https://angusmontana.vercel.app/">
 <link rel="canonical" href="https://angusmontana.vercel.app/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"AngusMontana","jobTitle":"Roblox Gameplay & Systems Programmer","url":"https://angusmontana.vercel.app/","knowsAbout":["Roblox gameplay programming","Luau","Combat systems","Enemy AI","Weapon systems","Character movement","Cybersecurity","Secure Roblox development","RemoteEvent validation","Gameplay system security reviews"]}</script>
@@ -47,8 +47,8 @@
     <p class="langs">English and Spanish · También trabajo en español.</p>
   </div>
   <div class="stage">
-    <div class="video" data-yt="ZhdNrKKs5eA" data-title="Katana system and AI enemy"></div>
-    <p class="caption"><b>Katana system and enemy AI.</b> Melee with server-side hit checks, against an enemy that reacts to how you attack. About two weeks of work.</p>
+    <div class="video" data-yt="fTi0n-cf_oQ" data-title="Melee Combat System | Roblox Studio Showcase"></div>
+    <p class="caption"><b>FEATURED · MELEE COMBAT SYSTEM</b> Responsive hand-to-hand combat with raycast hit detection, server-side validation, blocking, hit reactions and lag compensation. Built with Luau in Roblox Studio.</p>
   </div>
 </div></section>
 
@@ -80,57 +80,41 @@
 </div></section>
 
 <section id="work" class="alt"><div class="wrap">
-  <div class="head"><h2>Selected work</h2><p>Here are four systems I've worked on. The videos show the gameplay; the notes explain the technical challenge, what I implemented and why. My contribution is the scripting, not necessarily the art or animations.</p></div>
+  <div class="head"><h2>Selected work</h2><p>Three gameplay systems built in Roblox Studio. Each showcase highlights the mechanics and scripting behind the project. My contribution is the scripting and gameplay logic, not necessarily the art or animations.</p></div>
 
   <article class="row">
-    <div class="video" data-yt="8n_Iy2tBGWQ" data-title="Realistic combat system"></div>
+    <div class="video" data-yt="eCcUrb3EmN0" data-title="First &amp; Third Person Gun System | Roblox Studio Showcase"></div>
     <div>
-      <h3>Realistic combat system</h3>
-      <p><b>Technical challenge.</b> Melee combat has to feel responsive even when players have different connection speeds. Damage cannot simply be accepted from the client.</p>
-      <p><b>How I approached it.</b> I put hit validation on the server and used raycasts for hit detection. Attack timings and damage are configurable, with blocking, hit reactions, invulnerability windows and lag compensation.</p>
-      <p class="tech-line">Luau · Raycasts · Server-side validation · Lag compensation</p>
-      <p><b>My contribution and result.</b> Gameplay logic, hit validation and configurable combat behavior. The demo shows attacks, blocks and reactions.</p>
-
-      <a class="btn ghost project-cta" href="#contact" data-project-service="Combat">Discuss a combat system</a>
-    </div>
-  </article>
-
-  <article class="row">
-    <div class="video" data-yt="GsRvTXueS00" data-title="Gun system with viewmodel"></div>
-    <div>
-      <h3>Gun system with viewmodel</h3>
-      <p><b>Technical challenge.</b> A first-person weapon needs to feel responsive while keeping the actual shot checks separate from what the player sees. Weapon settings also need to be easy to change.</p>
-      <p><b>How I approached it.</b> I scripted a configurable weapon framework with a first-person viewmodel, procedural sway, recoil and spread per weapon, ammo, reload and fire rate settings. Shot checks run on the server using raycasts.</p>
-      <p class="tech-line">Luau · Viewmodels · Procedural sway · Raycasts</p>
-      <p><b>My contribution and result.</b> Weapon scripting, configurable behavior and server-side shot checks. The demo shows the first-person framework in use.</p>
-
+      <h3>First &amp; Third Person Gun System</h3>
+      <p><b>Overview.</b> A gun system with first-person and third-person gameplay, combining responsive camera-based aiming with a viewmodel that matches the player's character.</p>
+      <p><b>Features.</b> First-person viewmodel, third-person aiming, camera-based arm aiming, reload animations, hit reactions, headshot detection, and an R15 target with ragdoll and respawn for continued testing.</p>
+      <p class="tech-line">Luau · Roblox Studio · Viewmodels · Camera-based aiming · R15 · Ragdoll</p>
+      <p><b>Showcase.</b> Demonstrates the weapon system against a test target, including aiming, reloading and hit reactions.</p>
       <a class="btn ghost project-cta" href="#contact" data-project-service="Weapons">Discuss a weapon system</a>
     </div>
   </article>
 
   <article class="row">
-    <div class="video" data-yt="ZhdNrKKs5eA" data-title="Katana system and AI enemy"></div>
+    <div class="video" data-yt="mKoS4zIdxe0" data-title="Advanced Movement System | Roblox Studio Showcase"></div>
     <div>
-      <h3>Katana system and enemy AI</h3>
-      <p><b>Technical challenge.</b> The challenge was to combine sword combat with an enemy that responds to the player's attacks, rather than treating combat and enemy behavior as unrelated systems.</p>
-      <p><b>How I approached it.</b> I scripted the katana mechanics, melee detection and server-side hit checks, along with enemy behavior that reacts to attacks.</p>
-      <p class="tech-line">Luau · Melee hit detection · Enemy AI · Server-side validation</p>
-      <p><b>My contribution and result.</b> Combat and enemy behavior, about two weeks of work. The recording shows the interaction between the player and enemy.</p>
-
-      <a class="btn ghost project-cta" href="#contact" data-project-service="Combat">Discuss a combat system</a>
+      <h3>Advanced Movement System</h3>
+      <p><b>Overview.</b> An advanced movement system designed around fluid traversal and responsive character movement.</p>
+      <p><b>Features.</b> Running and fast running, directional dashing, double jump, wall running and wall jumps, sliding and slide cancelling, slide edge boost, automatic vaulting, ledge vaulting, and custom jump, fall and landing animations.</p>
+      <p class="tech-line">Luau · Roblox Studio · Character controller · Traversal · Procedural movement</p>
+      <p><b>Showcase.</b> The video should make the key traversal mechanics easy to identify, especially slide cancelling and slide edge boost.</p>
+      <a class="btn ghost project-cta" href="#contact" data-project-service="Movement">Discuss a movement system</a>
     </div>
   </article>
 
   <article class="row">
-    <div class="video" data-yt="KGGxcWZLZ-Q" data-title="Advanced movement system"></div>
+    <div class="video" data-yt="BVXwjZqEvAQ" data-title="AI Combat &amp; Movement System | Roblox Studio Showcase"></div>
     <div>
-      <h3>Advanced movement system</h3>
-      <p><b>Technical challenge.</b> Traversal needs more than the default character controller when the character has to react to terrain, ledges and changes in speed.</p>
-      <p><b>How I approached it.</b> I implemented a client-side controller with procedural head motion, inverse kinematics, wall climbing with ledge detection and dashes with cooldowns.</p>
-      <p class="tech-line">Luau · Inverse kinematics · Procedural motion · Character controller</p>
-      <p><b>My contribution and result.</b> Client-side movement and gameplay logic. The recording shows the movement mechanics responding to the environment.</p>
-
-      <a class="btn ghost project-cta" href="#contact" data-project-service="Movement">Discuss a movement system</a>
+      <h3>AI Combat &amp; Movement System</h3>
+      <p><b>Overview.</b> A melee combat and movement system featuring a reactive enemy AI and a dedicated testing area.</p>
+      <p><b>Features.</b> Melee combos and combat movement, blocking, timed parries and dodges, enemy AI with offensive and defensive decisions, readable attack startup and recovery, hit reactions, combat animations, VFX and SFX, server-side combat validation, lag compensation, on-screen controls and enemy action labels, testing dummies, debugging tools, and enemy respawn after defeat.</p>
+      <p class="tech-line">Luau · Roblox Studio · Enemy AI · Melee combat · Server-side validation · Lag compensation</p>
+      <p><b>Showcase.</b> Demonstrates the interaction between player movement, melee combat and an enemy that can attack, block, parry and dodge.</p>
+      <a class="btn ghost project-cta" href="#contact" data-project-service="Combat">Discuss a combat system</a>
     </div>
   </article>
 </div></section>
