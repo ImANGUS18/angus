@@ -8,3 +8,28 @@
 .featured-work .featured-katana .video{box-shadow:8px 8px 0 var(--machine)!important}
 .featured-work .featured-katana .tech-line{font-size:11px}
 @media(max-width:850px){.featured-work .featured-katana .video{box-shadow:6px 6px 0 var(--machine)!important}}
+
+
+/* put the actual work in the first screen */
+.hero-katana{padding:14px}
+.hero-katana-video{aspect-ratio:16/10;margin-top:12px;border:1px solid #4B4E45;overflow:hidden;background:#292D27}
+.hero-katana-video .play{width:100%;height:100%;min-height:0;position:relative;display:block;padding:0;border:0;background:#292D27;overflow:hidden}
+.hero-katana-video .play img{display:block;width:100%;height:100%;object-fit:cover;opacity:.9}
+.hero-katana-video .play::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#17191566,transparent 55%);pointer-events:none}
+.hero-katana-video .play>span:first-of-type{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;display:grid;place-items:center;border:1px solid #E9E5DA;background:#20221F;color:#E9E5DA;font-size:19px}
+.hero-katana-video .video-label{position:absolute;z-index:1;left:14px;bottom:12px;color:#E9E5DA;font:500 10px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+.hero-katana-video iframe{width:100%;height:100%;border:0;display:block}
+.katana-caption{padding:20px 4px 18px}
+.katana-caption .katana-kicker{margin:0 0 7px;color:#E07A58;font:500 10px "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase}
+.katana-caption h2{margin:0;color:#E9E5DA;font:600 clamp(1.55rem,3vw,2.25rem)/1.04 "Bricolage Grotesque",sans-serif;letter-spacing:-.055em;max-width:17ch}
+.katana-caption>p:not(.katana-kicker){max-width:48ch;margin:10px 0 12px;color:#B9B8AA;font-size:.9rem;line-height:1.6}
+.katana-link{color:#E9E5DA;text-decoration:none;font:500 .82rem "DM Sans",sans-serif;border-bottom:1px solid #C65D3A;padding-bottom:3px}
+.katana-link span{color:#E07A58;margin-left:5px}
+@media(max-width:850px){
+  .hero .hero-layout{grid-template-columns:1fr}
+  .hero-katana{max-width:680px;width:100%;margin-inline:auto}
+}
+@media(max-width:520px){
+  .hero-katana-video{aspect-ratio:4/3}
+  .hero-katana{box-shadow:6px 6px 0 color-mix(in srgb,var(--signal) 80%,transparent)}
+}
