@@ -498,3 +498,30 @@ summary,label,.btn,.tech-line,.instrument-top,.instrument-bottom{
   font-family:var(--font-body);
 }
 #code pre code,#code pre::before{font-family:"IBM Plex Mono",monospace}
+
+
+/* Electric blue identity and personal header portrait. */
+:root{
+  --acid:#2457ff;
+  --blue:#2457ff;
+  --rust:#2457ff;
+  --accent:#2457ff;
+  --accent-text:#2457ff;
+}
+:root[data-theme=light]{
+  --acid:#2457ff;--blue:#2457ff;--rust:#2457ff;
+  --accent:#2457ff;--accent-text:#2457ff;
+}
+:root[data-theme=dark]{
+  --acid:#4d79ff;--blue:#4d79ff;--rust:#4d79ff;
+  --accent:#4d79ff;--accent-text:#6f91ff;
+}
+.brand-mark-photo{
+  display:block;
+  width:36px;height:36px;
+  flex:0 0 36px;
+  object-fit:cover;
+  object-position:center 35%;
+  border-radius:50%;
+  border:1px solid var(--accent);
+}
