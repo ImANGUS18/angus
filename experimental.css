@@ -155,3 +155,107 @@ footer p{max-width:85ch}
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
  .anim .track{animation:none}
 }
+
+
+/* Personal portfolio pass — quieter, clearer, and closer to the work. */
+:root{
+  --paper:#f4f1e9;--paper-2:#ebe7dc;--ink:#20221f;--ink-soft:#66685f;
+  --acid:#d94b32;--blue:#344c91;--line:#d2cdbf;
+  --bg:var(--paper);--bg2:var(--paper-2);--text:var(--ink);--muted:var(--ink-soft);
+  --accent:var(--acid);--accent-text:var(--acid);
+}
+:root[data-theme=dark]{
+  --bg:#191b19;--bg2:#222522;--text:#f1eee6;--muted:#b7b8ae;
+  --line:#41463f;--accent:#ed745b;--accent-text:#ed8069;
+}
+body{
+  font-family:"Hanken Grotesk",Arial,sans-serif;line-height:1.65;
+  background-image:none;
+}
+.wrap{max-width:1240px}
+section{padding:clamp(68px,8vw,112px) 0}
+section::before{content:none}
+h1,h2,h3{font-family:"Bricolage Grotesque","Arial",sans-serif;letter-spacing:-.055em;text-transform:none}
+h2{font-size:clamp(2.7rem,6vw,5.7rem);line-height:.98;max-width:12ch}
+h3{line-height:1.08;letter-spacing:-.04em}
+header{background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{min-height:76px}
+.brand{font-family:"Bricolage Grotesque",sans-serif;font-size:1.1rem;letter-spacing:-.04em;text-transform:none}
+.brand img{border-radius:50%;filter:none;border:1px solid var(--line)}
+nav{gap:3px}
+nav a{font:500 .76rem "Hanken Grotesk",sans-serif;letter-spacing:0;text-transform:none;padding:8px 10px;border-radius:7px;color:var(--muted)}
+nav a:hover,nav a.act{background:var(--bg2);color:var(--text)}
+.tbtn{border-radius:50%;border-color:var(--line)}
+.hero{padding:clamp(72px,10vw,132px) 0 92px}
+.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(300px,.85fr);gap:clamp(34px,6vw,88px);align-items:center}
+.years,.status,.langs{font:500 .82rem "Hanken Grotesk",sans-serif;letter-spacing:.01em;text-transform:none;color:var(--muted)}
+.years b{color:var(--accent)}
+.status{border:0;padding:0;margin:18px 0 24px}
+.hero h1{font-size:clamp(4.2rem,8vw,8rem);line-height:.9;letter-spacing:-.085em;text-transform:none;max-width:7ch;margin:0}
+.hero h1::after{content:"";display:none}
+.hero .sub{font-size:clamp(1.05rem,1.4vw,1.2rem);line-height:1.65;color:var(--muted);max-width:54ch;margin:25px 0 0}
+.hero .sub-second{margin-top:12px}
+.btn{border-radius:7px;min-height:48px;padding:0 19px;font:600 .9rem "Hanken Grotesk",sans-serif;text-transform:none;letter-spacing:0;border:1px solid var(--text);transition:transform .18s,background .18s,color .18s}
+.btn.red{background:var(--accent);border-color:var(--accent)}
+.btn.ghost{background:transparent;color:var(--text)}
+.btn:hover{transform:translateY(-2px);box-shadow:none}
+.btns{gap:10px;margin-top:26px}
+.hero .langs{margin-top:14px}
+.stage{transform:none;padding:0;background:transparent;box-shadow:none}
+.stage::before{content:none}
+.stage .video{aspect-ratio:16/11;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.caption{font:500 .78rem "Hanken Grotesk",sans-serif;text-transform:none;color:var(--muted);line-height:1.5;margin:12px 0 0}
+.caption b{color:var(--text);font:700 .72rem "Hanken Grotesk",sans-serif;letter-spacing:.06em}
+.marq{background:var(--text);color:var(--bg);border:0;padding:14px 0;transform:none;margin:0}
+.track li{font:600 .86rem "Hanken Grotesk",sans-serif;text-transform:none;color:var(--bg)}
+.track li::after{background:var(--accent);width:6px;height:6px}
+.head{grid-template-columns:minmax(0,1fr) minmax(220px,.7fr);gap:36px;margin-bottom:44px}
+.head h2{max-width:11ch}
+.head p{font-size:1.02rem;line-height:1.65;border-left:2px solid var(--accent);padding-left:18px}
+.alt{background:var(--bg2)}
+.system-grid{gap:12px;border:0}
+.system-card{min-height:220px;padding:clamp(22px,3vw,34px);border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--bg) 55%,transparent);transition:transform .2s,border-color .2s,background .2s}
+.system-card:hover{background:var(--bg);color:var(--text);transform:translateY(-3px);box-shadow:none;border-color:var(--accent)}
+.system-card:hover .system-index{color:var(--accent)}
+.system-card:hover p{color:var(--muted)}
+.system-index,.tech-line{font:600 .72rem "Hanken Grotesk",sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.system-card h3{margin:30px 0 10px}
+.system-card p{font-size:1rem}
+#security .system-card{min-height:250px}
+#work .row,#work .row:nth-of-type(odd){grid-template-columns:minmax(0,1.05fr) minmax(260px,.95fr);gap:clamp(26px,5vw,68px);padding:clamp(34px,5vw,66px) 0}
+#work .row:nth-of-type(odd) .video{order:0}
+#work .row .video{aspect-ratio:16/10;border-radius:10px;box-shadow:none;border:1px solid var(--line)}
+#work .row:nth-of-type(n) .video{transform:none;box-shadow:none}
+#work .row h3{font-size:clamp(2rem,3.8vw,3.8rem);max-width:12ch;text-transform:none}
+#work .row p{font-size:1rem}
+#work .row p b{font:700 .7rem "Hanken Grotesk",sans-serif}
+#work .row .tech-line{font-size:.76rem}
+.about{align-items:center}
+.about img{border:0;border-radius:12px;filter:none;transform:none;box-shadow:none;width:min(100%,230px)}
+.about p{font-size:clamp(1.15rem,2vw,1.55rem);line-height:1.6}
+pre{border-radius:10px;box-shadow:none}
+.rev{gap:12px;border:0}
+.rev .r,.rev .r.big{border:1px solid var(--line);border-radius:10px;padding:24px;background:var(--bg2);min-height:205px}
+.cert.cert-card{border:1px solid var(--line);border-radius:10px;background:var(--bg2)}
+.cert-brand,.cert-preview{border-radius:7px}
+.cert-preview{background:var(--bg)}
+.plan{border-color:var(--line)}
+details{border-color:var(--line)}
+summary{text-transform:none;letter-spacing:0}
+form{border:1px solid var(--line);border-radius:10px;background:var(--bg2)}
+input,select,textarea{border-color:var(--line);border-radius:7px}
+footer{border-color:var(--line)}
+.visits{border-radius:8px;box-shadow:none}
+@media(max-width:900px){
+ .hero .wrap{grid-template-columns:1fr}
+ .hero h1{font-size:clamp(4.2rem,13vw,7rem);max-width:9ch}
+ .stage{width:100%;max-width:680px;margin:18px 0 0}
+}
+@media(max-width:620px){
+ .hero h1{font-size:clamp(3.6rem,16vw,5.6rem)}
+ .head{grid-template-columns:1fr}
+ .system-grid,#security .system-grid{grid-template-columns:1fr}
+ .system-card,#security .system-card{min-height:unset}
+ .rev{grid-template-columns:1fr}
+ .rev .r,.rev .r.big{grid-column:span 1}
+}
