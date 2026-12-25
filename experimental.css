@@ -479,3 +479,23 @@ h1,h2,h3,.katana-caption h2,
   .skills-strip .track ul{justify-content:flex-start;gap:8px 18px}
   .skills-strip .track li::after{margin-left:18px}
 }
+
+
+/* Distinctive type: expressive Fraunces headlines, warm and readable Karla body. */
+:root{--font-display:"Fraunces",Georgia,serif;--font-body:"Karla","Trebuchet MS",sans-serif}
+body,button,input,select,textarea{font-family:var(--font-body)}
+h1,h2,h3,.katana-caption h2,#work .row h3,.about h2,.codewrap h2,
+.system-card h3,.plan h3,.r.big p,#certificates .cert-info h3{
+  font-family:var(--font-display);
+  font-weight:500;
+  letter-spacing:-.045em;
+  font-variation-settings:"SOFT" 35,"WONK" 1;
+}
+.hero h1{font-weight:500;letter-spacing:-.065em}
+.hero h1 em{font-style:italic}
+.brand-mark{font-family:var(--font-display)}
+nav a,.eyebrow,.status-line,.metric-label,.system-index,.where,
+summary,label,.btn,.tech-line,.instrument-top,.instrument-bottom{
+  font-family:var(--font-body);
+}
+#code pre code,#code pre::before{font-family:"IBM Plex Mono",monospace}
