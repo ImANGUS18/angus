@@ -1,5 +1,4 @@
-/* Lightweight spring-physics blueprint for the hero.
-   No dependencies, no WebGL, no perpetual animation loop. */
+/* a small spring grid for the hero */
 (() => {
   const canvas = document.getElementById("hero-physics");
   if (!canvas || !canvas.getContext) return;
