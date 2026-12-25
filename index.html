@@ -6,7 +6,7 @@
 <title>AngusMontana | Roblox Gameplay &amp; Systems Programmer</title>
 <meta name="description" content="Roblox gameplay programmer with 6+ years of experience. Custom combat systems, enemy AI, weapon frameworks and character movement in modular Luau. Small tasks to full systems. English and Spanish.">
 <link rel="icon" href="IMG_9536.png" type="image/png">
-<meta name="theme-color" content="#a83b40">
+<meta name="theme-color" content="#E9E5DA">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AngusMontana">
 <meta property="og:title" content="AngusMontana | Roblox Gameplay &amp; Systems Programmer">
@@ -22,11 +22,12 @@
 <script src="/js/theme.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/base.css">
 <link rel="stylesheet" href="design-refresh.css">
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <link rel="stylesheet" href="/experimental.css">
+<link rel="stylesheet" href="/css/editorial.css">
 </head>
 <body>
 <a class="skip-link" href="#top">Skip to content</a>
@@ -38,21 +39,33 @@
 </div></header>
 
 <main id="top" tabindex="-1">
-<section class="hero"><div class="wrap">
-  <div>
-    <p class="years"><b>Roblox gameplay programmer</b> · 6+ years building in Luau</p>
-    <p class="status">Open for selected commissions · Usually replies within a day</p>
-    <h1>Hey, I'm Angus.</h1>
-    <p class="sub">I build the gameplay systems that make Roblox games feel good to play. For more than six years, I've mostly worked on combat, weapons, enemy AI and character movement — taking ideas from a rough mechanic to something players can actually get their hands on.</p>
-    <p class="sub sub-second">I care about how a system feels, but also about what happens behind the scenes: clean Luau, sensible structure and multiplayer logic the server can trust. If you already have a project in progress, I can work with your existing code too.</p>
-    <div class="btns"><a class="btn red" href="#contact">Let's talk about your game</a><a class="btn ghost" href="#work">See what I've built</a></div>
-    <p class="langs">Combat · Weapons · Enemy AI · Movement · Gameplay security</p>
-    <p class="langs">English &amp; español · Podemos hablar del proyecto en español.</p>
+<section class="hero" aria-labelledby="hero-title"><div class="wrap hero-layout">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="eyebrow-mark"></span> ROBLOX GAMEPLAY ENGINEER <span class="eyebrow-divider">/</span> 6+ YEARS IN LUAU</p>
+    <p class="status-line">Independent developer <span>·</span> Open for selected commissions</p>
+    <h1 id="hero-title">I build the systems <em>behind the fun.</em></h1>
+    <p class="sub">I'm Angus. I turn gameplay ideas into responsive, reliable systems — from combat and custom movement to enemy AI and multiplayer logic the server can trust.</p>
+    <p class="sub sub-second">I care about how a mechanic feels in a player's hands, and about the architecture that makes it hold up once a real game is running.</p>
+    <div class="btns"><a class="btn red" href="#contact">Let's talk about your game <span aria-hidden="true">↗</span></a><a class="btn ghost" href="#work">Explore selected work <span aria-hidden="true">↓</span></a></div>
+    <p class="langs">COMBAT · WEAPONS · ENEMY AI · MOVEMENT · GAMEPLAY SECURITY</p>
+    <p class="langs language-note">English &amp; español <span>—</span> Podemos hablar del proyecto en español.</p>
   </div>
-  <div class="stage">
-    <div class="video" data-yt="fTi0n-cf_oQ" data-title="Katana &amp; AI Combat System | Roblox Studio Showcase"></div>
-    <p class="caption"><b>FEATURED · KATANA + AI COMBAT</b> Katana-based melee combat paired with reactive enemy AI. Built with Luau in Roblox Studio.</p>
-  </div>
+  <aside class="hero-instrument" aria-label="Interactive physics blueprint and live system status">
+    <div class="instrument-top"><span>FIG. 001 / MOTION STUDY</span><span class="instrument-live"><i></i> INTERACTIVE</span></div>
+    <div class="physics-viewport">
+      <canvas id="hero-physics" aria-label="Interactive spring-physics node grid. Move your pointer across it."></canvas>
+      <div class="physics-crosshair" aria-hidden="true">X / Y<br><b>SPRING FIELD</b></div>
+      <span class="physics-coord coord-a" aria-hidden="true">X: 04.28</span><span class="physics-coord coord-b" aria-hidden="true">Y: 12.06</span>
+    </div>
+    <div class="instrument-bottom">
+      <div class="instrument-heading"><span>SYSTEM STATUS</span><span class="system-online"><i></i> OPERATIONAL</span></div>
+      <div class="status-metrics">
+        <div><span class="metric-label">EXPERIENCE</span><strong>06<span>+</span></strong><small>YEARS BUILDING</small></div>
+        <div><span class="metric-label">RECORDED VISITS</span><strong id="visit-count" aria-live="polite">—</strong><small>UPSTASH / REDIS</small></div>
+      </div>
+      <div class="instrument-footnote"><span>SERVER AUTHORITY</span><span>MODULAR LUAU</span><span>CUSTOM PHYSICS</span></div>
+    </div>
+  </aside>
 </div></section>
 
 <div class="marq" tabindex="0" aria-label="Gameplay programming skills"><div class="track"><ul><li>Luau</li><li>Roblox Studio</li><li>Combat systems</li><li>Enemy AI</li><li>Raycast hit detection</li><li>Server-side validation</li><li>Character movement</li><li>PathfindingService</li><li>DataStoreService</li><li>RemoteEvents</li><li>Modular architecture</li><li>Debugging &amp; profiling</li></ul><ul aria-hidden="true"><li>Luau</li><li>Roblox Studio</li><li>Combat systems</li><li>Enemy AI</li><li>Raycast hit detection</li><li>Server-side validation</li><li>Character movement</li><li>PathfindingService</li><li>DataStoreService</li><li>RemoteEvents</li><li>Modular architecture</li><li>Debugging &amp; profiling</li></ul></div></div>
@@ -79,7 +92,7 @@
   <p class="how"><b>Included with development:</b> Every development commission of $40 or more includes a basic security review of the systems I build or modify, as relevant to the agreed scope. This is part of delivering safer gameplay code, not a full security audit of the entire game.</p>
   <p class="note"><b>Available separately:</b> You can also commission a security review or hardening pass without hiring me to build the system. The quote depends on the size of the experience, codebase, number of connected systems, access available and depth of review required. Larger or more complex projects may need a separately scoped engagement.</p>
   <p class="note">I focus on authorized reviews and defensive improvements for your own game or systems. I don't offer exploit development, cheats or attacks against third-party experiences.</p>
-  <a class="btn ghost" href="#contact" data-project-service="Cybersecurity">Discuss a security review</a>
+  <a class="btn ghost" href="#contact" data-project-service="Cybersecurity / security review">Discuss a security review</a>
 </div></section>
 
 <section id="work" class="alt"><div class="wrap">
@@ -93,7 +106,7 @@
       <p><b>Features.</b> Katana combat and AI-driven enemy encounters.</p>
       <p class="tech-line">Luau · Roblox Studio · Katana combat · Enemy AI</p>
       <p><b>Showcase.</b> Demonstrates the katana combat and AI systems working together.</p>
-      <a class="btn ghost project-cta" href="#contact" data-project-service="Combat">Discuss a combat system</a>
+      <a class="btn ghost project-cta" href="#contact" data-project-service="Combat">Discuss a combat system</a><details class="case-study"><summary>Open engineering notes <span>+</span></summary><div class="case-study-body"><div><b>GAMEPLAY LOOP</b><p>Katana-based melee encounters paired with reactive enemy behavior. The showcase focuses on how player combat and AI encounters meet in play.</p></div><div><b>AREAS OF FOCUS</b><p>Combat feedback · Enemy reactions · Gameplay state · Luau implementation</p></div></div></details>
     </div>
   </article>
 
@@ -105,7 +118,7 @@
       <p><b>Features.</b> First-person viewmodel, third-person aiming, camera-based arm aiming, reload animations, hit reactions, headshot detection, and an R15 target with ragdoll and respawn for continued testing.</p>
       <p class="tech-line">Luau · Roblox Studio · Viewmodels · Camera-based aiming · R15 · Ragdoll</p>
       <p><b>Showcase.</b> Demonstrates the weapon system against a test target, including aiming, reloading and hit reactions.</p>
-      <a class="btn ghost project-cta" href="#contact" data-project-service="Weapons">Discuss a weapon system</a>
+      <a class="btn ghost project-cta" href="#contact" data-project-service="Weapons">Discuss a weapon system</a><details class="case-study"><summary>Open engineering notes <span>+</span></summary><div class="case-study-body"><div><b>PLAYER EXPERIENCE</b><p>First- and third-person weapon handling, camera-based aiming, viewmodel presentation and reload flow.</p></div><div><b>FEATURE SET</b><p>Hit reactions · Headshot detection · R15 test target · Ragdoll and respawn testing</p></div></div></details>
     </div>
   </article>
 
@@ -117,7 +130,7 @@
       <p><b>Features.</b> Melee attacks, blocking, hit reactions and combat feedback.</p>
       <p class="tech-line">Luau · Roblox Studio · Melee combat · Hit detection</p>
       <p><b>Showcase.</b> Demonstrates the melee combat mechanics and their in-game interactions.</p>
-      <a class="btn ghost project-cta" href="#contact" data-project-service="Combat">Discuss a melee combat system</a>
+      <a class="btn ghost project-cta" href="#contact" data-project-service="Combat">Discuss a melee combat system</a><details class="case-study"><summary>Open engineering notes <span>+</span></summary><div class="case-study-body"><div><b>COMBAT INTERACTIONS</b><p>Close-range attacks and defensive interactions designed around readable feedback.</p></div><div><b>AREAS OF FOCUS</b><p>Melee attacks · Blocking · Hit detection · Combat feedback</p></div></div></details>
     </div>
   </article>
   <article class="row">
@@ -128,7 +141,7 @@
       <p><b>Features.</b> Running and fast running, directional dashing, double jump, wall running and wall jumps, sliding and slide cancelling, slide edge boost, automatic vaulting, ledge vaulting, and custom jump, fall and landing animations.</p>
       <p class="tech-line">Luau · Roblox Studio · Character controller · Traversal · Procedural movement</p>
       <p><b>Showcase.</b> Highlights traversal mechanics, including wall running, vaulting, sliding, slide cancelling and slide edge boost.</p>
-      <a class="btn ghost project-cta" href="#contact" data-project-service="Movement">Discuss a movement system</a>
+      <a class="btn ghost project-cta" href="#contact" data-project-service="Movement">Discuss a movement system</a><details class="case-study"><summary>Open engineering notes <span>+</span></summary><div class="case-study-body"><div><b>MOVEMENT TOOLKIT</b><p>A traversal-focused set of movement mechanics designed to work together rather than as isolated abilities.</p></div><div><b>FEATURE SET</b><p>Directional dash · Double jump · Wall run · Wall jump · Slide · Vault · Ledge vault · Custom jump, fall and landing animations</p></div></div></details>
     </div>
   </article>
 
@@ -285,12 +298,13 @@
     <p>© <span id="year"></span> Angus · <a href="/privacy.html">Privacy</a> · <button type="button" class="text-button" id="analytics-settings">Analytics settings</button></p><div id="analytics-choice" hidden><p>Allow an optional visit count? It uses a temporary hash of your IP address to avoid duplicate counts. No advertising cookies.</p><button type="button" id="analytics-yes">Allow</button> <button type="button" id="analytics-no">Decline</button></div>
   </div>
 </div></footer>
-<div class="visits" aria-label="Total recorded visits"><span>Recorded visits</span><b id="visit-count">—</b></div>
 
 
 
 
 
+
+<script src="/js/hero-physics.js" defer></script>
 <script src="/js/main.js" defer></script>
 </body>
 </html>

@@ -6,7 +6,7 @@ const WEBHOOK_URL = process.env.DISCORD_WEBHOOK_URL;
 const WINDOW_SECONDS = 600;
 const MAX_REQUESTS = 3;
 const ALLOWED_SERVICES = new Set([
-  "Combat", "Weapons", "Enemy AI", "Movement", "Backend / data", "UI", "Something else"
+  "Combat", "Weapons", "Enemy AI", "Movement", "Backend / data", "Cybersecurity / security review", "UI", "Something else"
 ]);
 
 async function redis(...parts) {
