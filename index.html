@@ -22,7 +22,7 @@
 <script src="/js/theme.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700;6..72,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/base.css">
 <link rel="stylesheet" href="design-refresh.css">
 
@@ -34,7 +34,7 @@
 <a class="skip-link" href="#top">Skip to content</a>
 <div class="prog" id="prog" aria-hidden="true"></div>
 <header><div class="wrap bar">
-  <a class="brand" href="#top"><img src="IMG_9536.png" alt="Angus">AngusMontana</a>
+  <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">A</span>AngusMontana</a>
   <nav aria-label="Main"><a href="#top">Home</a><a href="#work">Featured</a><a href="#systems">What I do</a><a href="#security">Security</a><a href="#about">Me</a><a href="#code">Code</a><a href="#reviews">Reviews</a><a href="#certificates">Training</a><a href="#pricing">Rates</a><a href="#terms">Terms</a><a href="#contact">Say hello</a></nav>
   <button class="tbtn" id="theme" type="button" aria-label="Switch between light and dark"><span class="ic">◐</span></button>
 </div></header>
@@ -77,11 +77,9 @@
     <div class="video" data-yt="fTi0n-cf_oQ" data-title="Katana &amp; AI Combat System | Roblox Studio Showcase"></div>
     <div>
       <h3>Katana combat and enemy AI</h3>
-      <p><b>What it is</b> A katana combat setup with enemies that react and fight back. This is the first thing I want you to see because it is the kind of gameplay work I enjoy most.</p>
-      <p><b>In the video</b> The katana, the combat flow and the enemy behaviour working together.</p>
+      <p>This is the project that best shows the sort of work I enjoy: close range sword combat, enemies that answer the player's actions, and the small timing details that make an exchange feel convincing.</p>
       <p class="tech-line">Luau · Roblox Studio · Katana combat · Enemy AI</p>
-      <p><b>My part</b> The gameplay scripting behind the combat and enemy interactions.</p>
-      <a class="btn ghost project-cta" href="#contact" data-project-service="Combat">I need something like this</a><details class="case-study"><summary>A few notes about the system <span>+</span></summary><div class="case-study-body"><div><b>HOW IT PLAYS</b><p>The player gets into close range, attacks and has to pay attention to how the enemy responds. The interesting part is making those actions feel connected rather than like separate features.</p></div><div><b>WHAT I WORKED ON</b><p>Combat feel · Enemy reactions · Gameplay logic · Luau</p></div></div></details>
+      <a class="btn ghost project-cta" href="#contact" data-project-service="Combat">I need something like this</a>
     </div>
   </article>
 
@@ -89,11 +87,9 @@
     <div class="video" data-yt="eCcUrb3EmN0" data-title="First &amp; Third Person Gun System | Roblox Studio Showcase"></div>
     <div>
       <h3>First and third person gun system</h3>
-      <p><b>What it is</b> A gun system that works in first and third person, with camera based aiming and a viewmodel that follows the character.</p>
-      <p><b>In the video</b> Aiming, reloading, hit reactions and headshots, tested against an R15 target that can ragdoll and respawn.</p>
+      <p>The tricky part here was making one weapon behave consistently from two different camera views. I worked on the aiming, viewmodel movement, reload flow and hit feedback, then tested it against an R15 target with ragdoll and respawn.</p>
       <p class="tech-line">Luau · Roblox Studio · Viewmodels · Aiming · R15 · Ragdoll</p>
-      <p><b>My part</b> The weapon logic and the bits that make first and third person work together.</p>
-      <a class="btn ghost project-cta" href="#contact" data-project-service="Weapons">I need a weapon system</a><details class="case-study"><summary>A few notes about the system <span>+</span></summary><div class="case-study-body"><div><b>HOW IT FEELS</b><p>Getting the same weapon to feel right from both camera views, including aiming and reloads.</p></div><div><b>WHAT IS IN THERE</b><p>Hit reactions · Headshots · R15 test target · Ragdoll · Respawning</p></div></div></details>
+      <a class="btn ghost project-cta" href="#contact" data-project-service="Weapons">I need a weapon system</a>
     </div>
   </article>
 
@@ -101,22 +97,18 @@
     <div class="video" data-yt="mKoS4zIdxe0" data-title="Melee Combat System | Roblox Studio Showcase"></div>
     <div>
       <h3>Close range melee combat</h3>
-      <p><b>What it is</b> A close range combat setup with attacks, blocking and clear feedback when a hit connects.</p>
-      <p><b>In the video</b> Attacks, blocks and the reactions that make each exchange readable.</p>
+      <p>This one is all about readable exchanges. Attacks need to connect when they should, blocks need to feel deliberate, and the player needs clear feedback without every hit turning into visual noise. I focused on the combat logic and hit detection.</p>
       <p class="tech-line">Luau · Roblox Studio · Melee combat · Hit detection</p>
-      <p><b>My part</b> The combat scripting and hit detection.</p>
-      <a class="btn ghost project-cta" href="#contact" data-project-service="Combat">I need melee combat</a><details class="case-study"><summary>A few notes about the system <span>+</span></summary><div class="case-study-body"><div><b>HOW IT PLAYS</b><p>Attacks and blocks need to be easy to read, especially when things get busy.</p></div><div><b>WHAT I WORKED ON</b><p>Attacks · Blocking · Hit detection · Combat feel</p></div></div></details>
+      <a class="btn ghost project-cta" href="#contact" data-project-service="Combat">I need melee combat</a>
     </div>
   </article>
   <article class="row">
     <div class="video" data-yt="BVXwjZqEvAQ" data-title="Advanced Movement System | Roblox Studio Showcase"></div>
     <div>
       <h3>Movement system</h3>
-      <p><b>What it is</b> A movement kit for getting around the map without feeling stuck to the ground.</p>
-      <p><b>In the video</b> Sprinting, dashing, double jumps, wall runs, wall jumps, slides, slide cancels, edge boosts and vaults.</p>
+      <p>A movement kit with sprinting, dashes, double jumps, wall runs, slides and vaults. The important bit was getting the transitions to feel smooth, so chaining moves feels natural instead of like pressing buttons in a menu.</p>
       <p class="tech-line">Luau · Roblox Studio · Movement · Traversal · Animation</p>
-      <p><b>My part</b> The movement code and the transitions between each move.</p>
-      <a class="btn ghost project-cta" href="#contact" data-project-service="Movement">I need custom movement</a><details class="case-study"><summary>A few notes about the system <span>+</span></summary><div class="case-study-body"><div><b>MOVES IN THE KIT</b><p>The moves are meant to flow into each other instead of feeling like a list of separate buttons.</p></div><div><b>MOVEMENT OPTIONS</b><p>Dash · Double jump · Wall run · Wall jump · Slide · Vault · Ledge vault · Custom movement animations</p></div></div></details>
+      <a class="btn ghost project-cta" href="#contact" data-project-service="Movement">I need custom movement</a>
     </div>
   </article>
 
@@ -124,12 +116,12 @@
 
 
 
-<div class="marq" tabindex="0" aria-label="Gameplay programming skills"><div class="track"><ul><li>Luau</li><li>Roblox Studio</li><li>Combat systems</li><li>Enemy AI</li><li>Raycast hit detection</li><li>Server side validation</li><li>Character movement</li><li>PathfindingService</li><li>DataStoreService</li><li>RemoteEvents</li><li>Modular architecture</li><li>Debugging &amp; profiling</li></ul><ul aria-hidden="true"><li>Luau</li><li>Roblox Studio</li><li>Combat systems</li><li>Enemy AI</li><li>Raycast hit detection</li><li>Server side validation</li><li>Character movement</li><li>PathfindingService</li><li>DataStoreService</li><li>RemoteEvents</li><li>Modular architecture</li><li>Debugging &amp; profiling</li></ul></div></div>
+<div class="marq skills-strip" aria-label="Gameplay programming skills"><div class="track"><ul><li>Luau</li><li>Roblox Studio</li><li>Combat systems</li><li>Enemy AI</li><li>Raycast hit detection</li><li>Server side validation</li><li>Character movement</li><li>PathfindingService</li><li>DataStoreService</li><li>RemoteEvents</li><li>Modular architecture</li><li>Debugging &amp; profiling</li></ul></div></div>
 
 
 
 <section id="systems" class="systems"><div class="wrap">
-  <div class="head"><h2>What I can help with</h2><p>Most of my work falls into a few areas. If your project needs something a little different, just ask and we can figure out the scope.</p></div>
+  <div class="head"><h2>what i can help with</h2><p>Most of my work falls into a few areas. If your project needs something a little different, just ask and we can figure out the scope.</p></div>
   <div class="system-grid">
     <article class="system-card"><span class="system-index">01 / COMBAT</span><h3>Combat and weapons</h3><p>Swords, guns, hit detection, blocking, recoil and the server checks that stop combat from turning into a free for all.</p></article>
     <article class="system-card"><span class="system-index">02 / MOVEMENT</span><h3>Movement</h3><p>Dashes, wall runs, slides, vaults and custom movement that feels responsive instead of fighting the player.</p></article>
@@ -139,7 +131,7 @@
 </div></section>
 
 <section id="security" class="alt"><div class="wrap">
-  <div class="head"><h2>A safer setup for your game</h2><p>I can go through an existing Roblox project and look for places where the client has too much trust, remote calls need better checks or important data is too easy to mess with. I have Cyber Analyst training, and I keep this work focused on practical fixes.</p></div>
+  <div class="head"><h2>a safer setup for your game</h2><p>I can go through an existing Roblox project and look for places where the client has too much trust, remote calls need better checks or important data is too easy to mess with. I have Cyber Analyst training, and I keep this work focused on practical fixes.</p></div>
   <div class="system-grid">
     <article class="system-card"><span class="system-index">01 / REVIEW</span><h3>Find the weak spots</h3><p>I check remote calls, permissions and player input, especially where the client can ask the server to do something important.</p></article>
     <article class="system-card"><span class="system-index">02 / HARDENING</span><h3>Make abuse harder</h3><p>Better server checks for things like currency, inventory changes and other actions that should never be trusted just because a client asked.</p></article>
@@ -158,7 +150,7 @@
 <section id="about"><div class="wrap about">
   <img src="IMG_9536.png" alt="Angus wearing a suit" width="150" height="150" fetchpriority="high">
   <div>
-    <h2>A little about me</h2>
+    <h2>a little about me</h2>
     <p class="about-copy">I've been scripting on Roblox for over six years. I keep coming back to combat, enemy AI and movement because there is always something to tune. Sometimes the job is building a feature from scratch, sometimes it is finding the one script that keeps breaking everything. I enjoy both. If I am not the right person for a job, I will say so.</p>
   </div>
 </div></section>
@@ -166,7 +158,7 @@
 
 <section id="code"><div class="wrap codewrap">
   <div>
-    <h2>A small example from my combat code</h2>
+    <h2>a small example from my combat code</h2>
     <p>Here is a simplified version of a check I use for melee combat. When a swing connects, the server needs to make sure the hit could actually have happened.</p>
     <p>The client can say it hit something, but that does not make it true. The server checks the distance and looks for a wall or another object in the way before accepting the hit. Otherwise an exploiter could claim a hit from way across the map.</p>
     <p>This is only the distance and line of sight part. A real combat system needs a few more checks around timing, state and damage.</p>
@@ -198,7 +190,7 @@
 <span class="k">end</span></code></pre>
 </div></section>
 <section id="reviews" class="alt"><div class="wrap">
-  <div class="head"><h2>What people have said</h2><p>These are messages clients left after a job. I have kept the wording as they sent it.</p></div>
+  <div class="head"><h2>what people have said</h2><p>These are messages clients left after a job. I have kept the wording as they sent it.</p></div>
   <div class="rev">
     <blockquote class="r big"><div class="st" aria-label="4.5 out of 5 stars">★★★★½</div><p>You did your job as paid</p><cite>lonelyontwitch · 4.5/5</cite></blockquote>
     <blockquote class="r big"><div class="st" aria-label="5 stars">★★★★★</div><p>He did a good job. I asked for an ATM system, and it was good.</p><cite>Verified client, UNDER RODEVS</cite></blockquote>
@@ -210,7 +202,7 @@
 </div></section>
 
 <section id="certificates"><div class="wrap">
-  <div class="head"><h2>Things I have studied</h2><p>A few courses and certificates in web design, backend development, cybersecurity and Python.</p></div>
+  <div class="head"><h2>things i've studied</h2><p>A few courses and certificates in web design, backend development, cybersecurity and Python.</p></div>
   <div class="cert-grid">
     <article class="cert cert-card">
       <div class="cert-heading"><div class="cert-brand cert-logo-frame"><img src="Google-logo.png" alt="Google logo" loading="lazy" decoding="async"></div><div class="cert-info"><h3>Google</h3><p>Web Design and Backend</p><span class="where">Spain</span></div></div>
@@ -227,7 +219,7 @@
   </div>
 </div></section>
 <section id="pricing"><div class="wrap">
-  <div class="head"><h2>What jobs usually cost</h2><p>These are starting prices, not a quote. Tell me what you need and what is already in the game, and I will give you a number that makes sense for the job.</p></div>
+  <div class="head"><h2>what jobs usually cost</h2><p>These are starting prices, not a quote. Tell me what you need and what is already in the game, and I will give you a number that makes sense for the job.</p></div>
   <p class="how">Before I start, we will agree on what is included, how much it costs and when you can expect it. Usually it is 30% upfront and the rest when the work is ready to test. Jobs under $40 are paid upfront. I also include 14 days of fixes for bugs in the agreed features.</p>
   <div>
     <div class="plan"><h3>Small fixes</h3><p>A few bugs, a helper script or a bit of cleanup.</p><div class="pr">$20 to $40</div></div>
@@ -240,8 +232,15 @@
 </div></section>
 
 <section id="terms" class="alt"><div class="wrap">
-  <div class="head"><h2>Before we get into it</h2><p>I like to get the details out of the way early. We will agree on the work, price and timing in writing, so both of us know what to expect. Once it is paid for, you can use the code in your game.</p></div>
-  <div class="acc">
+  <div class="head"><h2>before we get into it</h2><p>I like to get the details out of the way early. We will agree on the work, price and timing in writing, so both of us know what to expect. Once it is paid for, you can use the code in your game.</p></div>
+  <ul class="terms-summary">
+    <li><b>30% upfront</b> to reserve the work, with the remaining 70% due when it is ready to test. Jobs under $40 are paid upfront.</li>
+    <li><b>14 days of free bug fixes</b> for issues in the features we agreed on.</li>
+    <li><b>PayPal, crypto or Robux</b> are accepted. The exact amount and method are agreed before work starts.</li>
+    <li><b>Scope, timing and delivery</b> are confirmed in writing before I begin.</li>
+  </ul>
+  <details class="full-terms"><summary>Read the full working terms</summary>
+    <div class="acc">
     <details open><summary>Payment schedule</summary><div>
       <ul><li><b>30% deposit</b> before I start. It reserves your spot in my queue.</li><li><b>70% on completion</b>, due when I tell you the work is ready for testing.</li><li>Final files are delivered once the full amount has been received.</li><li>Commissions under $40 are paid in full upfront.</li></ul></div></details>
     <details><summary>Late payments</summary><div>
@@ -263,9 +262,10 @@
     <details><summary>What I don't do</summary><div>
       <ul><li>I don't build exploits, cheats or anything that breaks Roblox's Terms of Use.</li><li>I'm not liable for bans, moderation actions, lost revenue or player count changes in your game.</li><li>Work is delivered as is. I'll make it work as specified, but I can't promise specific results for your game.</li></ul></div></details>
   </div>
+  </details>
   <p class="note">These are my standard working terms, not legal advice. For large projects we can put them in a short written contract.</p>
 
-  <h3 class="sub2">A few common questions</h3>
+  <h3 class="sub2">a few common questions</h3>
   <div class="acc">
     <details><summary>Can you work with my existing code?</summary><div><p>Yes. Show me the scripts or explain how the project is set up. I will take a look and let you know what it needs before giving you a quote. Time spent digging through and debugging existing code is billed hourly.</p></div></details>
     <details><summary>How do I pay in Robux?</summary><div><p>Usually through a game pass or group payout. I will give you the exact amount to set.</p></div></details>
@@ -280,7 +280,7 @@
 
 <section id="contact" class="alt"><div class="wrap contact">
   <div class="head">
-    <h2>Got something in mind?</h2>
+    <h2>got something in mind?</h2>
     <p>Tell me what you are building, what is giving you trouble and roughly what you have to spend. No need to write an essay   we can talk through the details on Discord.</p>
     <p>Payment works through PayPal, crypto or Robux.</p>
     <div class="btns"><a class="btn red" href="https://discord.com/users/1400581855006429358" target="_blank" rel="noopener noreferrer">Message on Discord</a><a class="btn ghost" href="https://www.roblox.com/users/509386782/profile" target="_blank" rel="noopener noreferrer">Roblox profile</a></div>
