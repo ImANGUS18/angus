@@ -3,7 +3,7 @@ const DISCORD_URL="https://discord.com/users/1400581855006429358";
 const $=s=>document.querySelector(s);
 $("#year").textContent=new Date().getFullYear();
 
-/* Videos load only when played */
+/* videos load only when played */
 document.querySelectorAll(".video").forEach(v=>{
   const id=v.dataset.yt,t=v.dataset.title;
   const b=document.createElement("button");
@@ -20,7 +20,7 @@ document.querySelectorAll(".video").forEach(v=>{
   v.appendChild(b);
 });
 
-/* Project CTAs preselect the relevant commission type. */
+/* project ctas preselect the relevant commission type */
 document.querySelectorAll(".project-cta").forEach(link=>{
   link.addEventListener("click",()=>{
     const service=$("#service");
@@ -28,7 +28,7 @@ document.querySelectorAll(".project-cta").forEach(link=>{
   });
 });
 
-/* Form: requests go through the same-origin server endpoint. */
+/* form requests go through the same-origin server endpoint */
 const msg=$("#msg");
 const say=(m,type)=>{msg.hidden=false;msg.className=type;msg.textContent=m};
 ["#discord","#service","#budget","#description","#agree"].forEach(s=>$(s).addEventListener(s==="#service"||s==="#agree"?"change":"input",()=>$(s).removeAttribute("aria-invalid")));
@@ -77,7 +77,7 @@ $("#form").addEventListener("submit",async e=>{
   }
 });
 
-/* Show aggregate visits to everyone; record only after consent. */
+/* show aggregate visits to everyone record only after consent */
 let visitCounted=false;
 async function refreshVisits(record=false){
   const el=$("#visit-count");
@@ -95,7 +95,7 @@ const choice=$("#analytics-choice");
 $("#analytics-settings").addEventListener("click",()=>{choice.hidden=!choice.hidden;});
 try{if(!localStorage.getItem("angus_analytics"))choice.hidden=false;}catch(_){}
 for(const [id,value] of [["#analytics-yes","yes"],["#analytics-no","no"]])$(id).addEventListener("click",()=>{try{localStorage.setItem("angus_analytics",value);}catch(_){}choice.hidden=true;if(value==="yes")refreshVisits(true);});
-/* Theme + Motion */
+/* theme + motion */
 (()=>{
 const root=document.documentElement;
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window)root.classList.add("anim");
@@ -112,7 +112,7 @@ const prog=$("#prog"),hd=$("header");let tick=false;
 const onScroll=()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{const m=root.scrollHeight-innerHeight;prog.style.transform="scaleX("+(m>0?Math.min(scrollY/m,1):0)+")";hd.classList.toggle("sc",scrollY>20);tick=false})};
 addEventListener("scroll",onScroll,{passive:true});onScroll();
 
-/* tools strip: clone the list until it always covers the screen */
+/* tools strip clone the list until it always covers the screen */
 if(root.classList.contains("anim")){
   const track=$(".track"),first=track.querySelector("ul");
   const build=()=>{
@@ -158,7 +158,7 @@ document.querySelectorAll(sel).forEach(el=>{
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}}),{threshold:.15,rootMargin:"0px 0px -6% 0px"});
 document.querySelectorAll(".rv").forEach(el=>io.observe(el));
 
-/* code block: watch its container, because the block itself starts fully clipped */
+/* code block watch its container, because the block itself starts fully clipped */
 const pre=$("pre");pre.style.setProperty("--n",pre.textContent.split("\n").length);
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){pre.classList.add("on");o.disconnect()}},{threshold:.2}).observe(pre.parentElement);
 })();
