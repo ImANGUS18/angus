@@ -427,3 +427,55 @@ footer p{font-size:.9rem;color:var(--muted)}
 @media(prefers-reduced-motion:reduce){
   .btn,.system-card{transition:none}
 }
+
+
+/* A more human typographic voice and quieter, useful details. */
+body{font-family:"Source Sans 3",sans-serif}
+h1,h2,h3,.katana-caption h2,
+#work .row h3,.about h2,.codewrap h2,
+.system-card h3,.plan h3,.r.big p,
+#certificates .cert-info h3{
+  font-family:"Lora",Georgia,serif;
+  font-weight:500;
+  letter-spacing:-.035em;
+}
+.brand{display:inline-flex;align-items:center;gap:10px}
+.brand-mark{
+  display:grid;place-items:center;width:32px;height:32px;
+  border:1px solid var(--accent);border-radius:50%;
+  color:var(--accent);font:600 1rem "Lora",Georgia,serif;
+}
+.skills-strip{margin:0;background:var(--text);transform:none;overflow:hidden}
+.skills-strip .track{animation:none;display:block}
+.skills-strip .track ul{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 28px;padding:0 24px}
+.skills-strip .track li{white-space:nowrap}
+.skills-strip .track li::after{margin-left:28px}
+#work .row p{max-width:58ch}
+#work .row .tech-line{margin-top:18px}
+#work .row .project-cta{margin-top:22px}
+.terms-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 34px;padding:0;list-style:none;margin:0 0 28px}
+.terms-summary li{padding:16px 0;border-top:1px solid var(--line);color:var(--muted);line-height:1.65}
+.terms-summary b{color:var(--text)}
+.full-terms{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.full-terms>summary{padding:18px 0;cursor:pointer;color:var(--accent)}
+.full-terms>.acc{padding-bottom:14px}
+.full-terms .acc details{padding-block:12px}
+#code pre{
+  position:relative;overflow:auto;padding-top:54px;
+  background:#20211f;border:1px solid #484940;
+  box-shadow:0 16px 36px rgba(31,29,24,.12);
+}
+#code pre::before{
+  content:"luau  /  server side hit validation";
+  position:absolute;top:0;left:0;right:0;height:36px;
+  display:flex;align-items:center;padding:0 18px;
+  border-bottom:1px solid #484940;
+  color:#c8c2b4;background:#292a26;
+  font:500 .72rem "IBM Plex Mono",monospace;letter-spacing:.02em;
+}
+#code pre code{font:400 .82rem/1.8 "IBM Plex Mono",monospace}
+@media(max-width:620px){
+  .terms-summary{grid-template-columns:1fr;gap:0}
+  .skills-strip .track ul{justify-content:flex-start;gap:8px 18px}
+  .skills-strip .track li::after{margin-left:18px}
+}
