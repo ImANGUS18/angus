@@ -46,7 +46,7 @@
     <p class="status-line">Working on Roblox games <span>·</span> Taking on a few projects</p>
     <h1 id="hero-title">I make the parts of a game <em>feel right.</em></h1>
     <p class="sub">I'm Angus. I mostly build combat, movement and enemy systems for Roblox. Sometimes that means starting from a blank script, other times it means untangling something that already exists and getting it working properly.</p>
-    <p class="sub sub-second">I like when a mechanic feels good straight away, but I also want the code behind it to make sense six months later. Clean Luau, sensible modules and server checks are part of the job.</p>
+    <p class="sub sub-second">I want the mechanic to feel good in game, and I want the scripts to still make sense when someone has to work on them later. That means readable Luau, modules that have a reason to exist and server checks where they matter.</p>
     <div class="btns"><a class="btn red" href="#contact">Tell me what you're making <span aria-hidden="true">↗</span></a><a class="btn ghost" href="#work">See what I've been working on <span aria-hidden="true">↓</span></a></div>
     <p class="langs">COMBAT · WEAPONS · ENEMY AI · MOVEMENT · LUAU</p>
     <p class="langs language-note">English or Spanish <span>—</span> Podemos hablar en español también.</p>
@@ -90,7 +90,7 @@
       <h3>First and third person gun system</h3>
       <p><b>What it is</b> A gun system that works in first and third person, with camera-based aiming and a viewmodel that follows the character.</p>
       <p><b>In the video</b> Aiming, reloading, hit reactions and headshots, tested against an R15 target that can ragdoll and respawn.</p>
-      <p class="tech-line">Luau · Roblox Studio · Viewmodels · Camera-based aiming · R15 · Ragdoll</p>
+      <p class="tech-line">Luau · Roblox Studio · Viewmodels · Aiming · R15 · Ragdoll</p>
       <p><b>My part</b> The weapon logic and the bits that make first and third person work together.</p>
       <a class="btn ghost project-cta" href="#contact" data-project-service="Weapons">I need a weapon system</a><details class="case-study"><summary>A few notes about the system <span>+</span></summary><div class="case-study-body"><div><b>HOW IT FEELS</b><p>Getting the same weapon to feel right from both camera views, including aiming and reloads.</p></div><div><b>WHAT IS IN THERE</b><p>Hit reactions · Headshots · R15 test target · Ragdoll · Respawning</p></div></div></details>
     </div>
@@ -104,7 +104,7 @@
       <p><b>In the video</b> Attacks, blocks and the reactions that make each exchange readable.</p>
       <p class="tech-line">Luau · Roblox Studio · Melee combat · Hit detection</p>
       <p><b>My part</b> The combat scripting and hit detection.</p>
-      <a class="btn ghost project-cta" href="#contact" data-project-service="Combat">I need melee combat</a><details class="case-study"><summary>Open engineering notes <span>+</span></summary><div class="case-study-body"><div><b>HOW IT PLAYS</b><p>Attacks and blocks need to be easy to read, especially when things get busy.</p></div><div><b>WHAT I WORKED ON</b><p>Attacks · Blocking · Hit detection · Combat feel</p></div></div></details>
+      <a class="btn ghost project-cta" href="#contact" data-project-service="Combat">I need melee combat</a><details class="case-study"><summary>A few notes about the system <span>+</span></summary><div class="case-study-body"><div><b>HOW IT PLAYS</b><p>Attacks and blocks need to be easy to read, especially when things get busy.</p></div><div><b>WHAT I WORKED ON</b><p>Attacks · Blocking · Hit detection · Combat feel</p></div></div></details>
     </div>
   </article>
   <article class="row">
@@ -113,9 +113,9 @@
       <h3>Movement system</h3>
       <p><b>What it is</b> A movement kit for getting around the map without feeling stuck to the ground.</p>
       <p><b>In the video</b> Sprinting, dashing, double jumps, wall runs, wall jumps, slides, slide cancels, edge boosts and vaults.</p>
-      <p class="tech-line">Luau · Roblox Studio · Character controller · Traversal · Procedural movement</p>
+      <p class="tech-line">Luau · Roblox Studio · Movement · Traversal · Animation</p>
       <p><b>My part</b> The movement code and the transitions between each move.</p>
-      <a class="btn ghost project-cta" href="#contact" data-project-service="Movement">I need custom movement</a><details class="case-study"><summary>Open engineering notes <span>+</span></summary><div class="case-study-body"><div><b>MOVES IN THE KIT</b><p>The moves are meant to flow into each other instead of feeling like a list of separate buttons.</p></div><div><b>MOVEMENT OPTIONS</b><p>Dash · Double jump · Wall run · Wall jump · Slide · Vault · Ledge vault · Custom movement animations</p></div></div></details>
+      <a class="btn ghost project-cta" href="#contact" data-project-service="Movement">I need custom movement</a><details class="case-study"><summary>A few notes about the system <span>+</span></summary><div class="case-study-body"><div><b>MOVES IN THE KIT</b><p>The moves are meant to flow into each other instead of feeling like a list of separate buttons.</p></div><div><b>MOVEMENT OPTIONS</b><p>Dash · Double jump · Wall run · Wall jump · Slide · Vault · Ledge vault · Custom movement animations</p></div></div></details>
     </div>
   </article>
 
@@ -140,12 +140,12 @@
 <section id="security" class="alt"><div class="wrap">
   <div class="head"><h2>A safer setup for your game</h2><p>I can go through an existing Roblox project and look for places where the client has too much trust, remote calls need better checks or important data is too easy to mess with. I have Cyber Analyst training, and I keep this work focused on practical fixes.</p></div>
   <div class="system-grid">
-    <article class="system-card"><span class="system-index">01 / REVIEW</span><h3>Gameplay security review</h3><p>Review of client/server responsibilities, RemoteEvents and RemoteFunctions, input validation, permissions and trust boundaries.</p></article>
-    <article class="system-card"><span class="system-index">02 / HARDENING</span><h3>Exploit-surface reduction</h3><p>Server-side validation, safer handling of player data and economy-related actions, and checks against common client-side abuse patterns.</p></article>
-    <article class="system-card"><span class="system-index">03 / CODE</span><h3>Code review &amp; recommendations</h3><p>Inspect existing scripts, explain the risks found and provide practical fixes prioritized by impact and scope.</p></article>
+    <article class="system-card"><span class="system-index">01 / REVIEW</span><h3>Find the weak spots</h3><p>I check remote calls, permissions and player input, especially where the client can ask the server to do something important.</p></article>
+    <article class="system-card"><span class="system-index">02 / HARDENING</span><h3>Make abuse harder</h3><p>Better server checks for things like currency, inventory changes and other actions that should never be trusted just because a client asked.</p></article>
+    <article class="system-card"><span class="system-index">03 / CODE</span><h3>Fix what matters first</h3><p>I go through the scripts, explain what could go wrong and help sort the important issues before the small stuff.</p></article>
   </div>
-  <p class="how"><b>When I build it</b> Development commissions of $40 or more include a basic security pass on the systems I work on. It is not a full audit of the whole game, just a check of the work in scope.</p>
-  <p class="note"><b>On its own</b> You can ask me to review or tighten up a game I did not build. Price depends on how much code there is, how the systems connect and how deep you want me to go.</p>
+  <p class="how"><b>If I am building it</b> Jobs over $40 include a basic security pass on the systems I touch. It is not a full audit of the whole game, just an extra check on the work we agreed on.</p>
+  <p class="note"><b>As a separate job</b> I can also review a game I did not build. The price depends on how much code there is, how the systems connect and how deep you want me to go.</p>
   <p class="note">I only work on games you own or have permission to review. No cheats, exploit kits or messing with somebody else's experience.</p>
   <a class="btn ghost" href="#contact" data-project-service="Cybersecurity / security review">Ask me about a security review</a>
 </div></section>
@@ -158,7 +158,7 @@
   <img src="IMG_9536.png" alt="Angus wearing a suit" width="150" height="150" fetchpriority="high">
   <div>
     <h2>A little about me</h2>
-    <p class="about-copy">I've been making things in Roblox for over six years. Most of my time goes into combat, enemy AI and movement. I like figuring out why something feels off, getting into the scripts and making it work. And if a job is outside what I can do well, I'll tell you upfront.</p>
+    <p class="about-copy">I've been scripting on Roblox for over six years. I keep coming back to combat, enemy AI and movement because there is always something to tune. Sometimes the job is building a feature from scratch, sometimes it is finding the one script that keeps breaking everything. I enjoy both. If I am not the right person for a job, I will say so.</p>
   </div>
 </div></section>
 
@@ -197,7 +197,7 @@
 <span class="k">end</span></code></pre>
 </div></section>
 <section id="reviews" class="alt"><div class="wrap">
-  <div class="head"><h2>What people have said</h2><p>A few notes clients left after working together. The quotes are theirs, not rewritten by me.</p></div>
+  <div class="head"><h2>What people have said</h2><p>These are messages clients left after a job. I have kept the wording as they sent it.</p></div>
   <div class="rev">
     <blockquote class="r big"><div class="st" aria-label="4.5 out of 5 stars">★★★★½</div><p>You did your job as paid</p><cite>lonelyontwitch · 4.5/5</cite></blockquote>
     <blockquote class="r big"><div class="st" aria-label="5 stars">★★★★★</div><p>He did a good job. I asked for an ATM system, and it was good.</p><cite>Verified client, UNDER RODEVS</cite></blockquote>
@@ -209,7 +209,7 @@
 </div></section>
 
 <section id="certificates"><div class="wrap">
-  <div class="head"><h2>A bit of training</h2><p>Courses and training I have completed in web design, backend work, cybersecurity and Python.</p></div>
+  <div class="head"><h2>Things I have studied</h2><p>A few courses and certificates in web design, backend development, cybersecurity and Python.</p></div>
   <div class="cert-grid">
     <article class="cert cert-card">
       <div class="cert-heading"><div class="cert-brand cert-logo-frame"><img src="Google-logo.png" alt="Google logo" loading="lazy" decoding="async"></div><div class="cert-info"><h3>Google</h3><p>Web Design and Backend</p><span class="where">Spain</span></div></div>
@@ -226,7 +226,7 @@
   </div>
 </div></section>
 <section id="pricing"><div class="wrap">
-  <div class="head"><h2>Rough prices</h2><p>These are starting points, not fixed quotes. Once I know what you need and what is already in the game, I can give you a proper price.</p></div>
+  <div class="head"><h2>What jobs usually cost</h2><p>These are starting prices, not a quote. Tell me what you need and what is already in the game, and I will give you a number that makes sense for the job.</p></div>
   <p class="how">Before I start, we will agree on what is included, how much it costs and when you can expect it. Usually it is 30% upfront and the rest when the work is ready to test. Jobs under $40 are paid upfront. I also include 14 days of fixes for bugs in the agreed features.</p>
   <div>
     <div class="plan"><h3>Small fixes</h3><p>A few bugs, a helper script or a bit of cleanup.</p><div class="pr">$20 to $40</div></div>
@@ -239,7 +239,7 @@
 </div></section>
 
 <section id="terms" class="alt"><div class="wrap">
-  <div class="head"><h2>Before we start</h2><p>A few things worth agreeing on before I start. We will confirm the work, price and timing in writing so there are no surprises. Once everything is paid, you can use the code in your game.</p></div>
+  <div class="head"><h2>Before we get into it</h2><p>I like to get the details out of the way early. We will agree on the work, price and timing in writing, so both of us know what to expect. Once it is paid for, you can use the code in your game.</p></div>
   <div class="acc">
     <details open><summary>Payment schedule</summary><div>
       <ul><li><b>30% deposit</b> before I start. It reserves your spot in my queue.</li><li><b>70% on completion</b>, due when I tell you the work is ready for testing.</li><li>Final files are delivered once the full amount has been received.</li><li>Commissions under $40 are paid in full upfront.</li></ul></div></details>
@@ -279,8 +279,8 @@
 
 <section id="contact" class="alt"><div class="wrap contact">
   <div class="head">
-    <h2>What are you working on?</h2>
-    <p>Give me the short version of what you are making, what you need help with and roughly what you can spend. We can figure out the details together on Discord.</p>
+    <h2>Got something in mind?</h2>
+    <p>Tell me what you are building, what is giving you trouble and roughly what you have to spend. No need to write an essay — we can go through the details on Discord.</p>
     <p>Payment works through PayPal, crypto or Robux.</p>
     <div class="btns"><a class="btn red" href="https://discord.com/users/1400581855006429358" target="_blank" rel="noopener noreferrer">Message on Discord</a><a class="btn ghost" href="https://www.roblox.com/users/509386782/profile" target="_blank" rel="noopener noreferrer">Roblox profile</a></div>
   </div>
