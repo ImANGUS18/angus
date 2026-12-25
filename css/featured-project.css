@@ -1,7 +1,7 @@
 
 /* featured project gets the first look */
 .featured-work{padding-top:clamp(58px,7vw,92px)}
-.featured-work .head{margin-bottom:22px}
+.featured-work .head{display:block;margin-bottom:22px}.featured-work .head h2{margin:10px 0 14px}.featured-work .head p{max-width:58ch}
 .featured-work .head::before{content:"01 / FIRST UP";display:block;grid-column:1/-1;font:500 11px "IBM Plex Mono",monospace;letter-spacing:.12em;color:var(--accent)}
 .featured-work .featured-katana{border-top:2px solid var(--accent)!important;padding-top:clamp(28px,4vw,48px)!important}
 .featured-work .featured-katana h3{font-size:clamp(2.4rem,5vw,5rem);max-width:10ch}
