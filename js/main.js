@@ -112,18 +112,25 @@ const prog=$("#prog"),hd=$("header");let tick=false;
 const onScroll=()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{const m=root.scrollHeight-innerHeight;prog.style.transform="scaleX("+(m>0?Math.min(scrollY/m,1):0)+")";hd.classList.toggle("sc",scrollY>20);tick=false})};
 addEventListener("scroll",onScroll,{passive:true});onScroll();
 
-// tools strip clone the list until it always covers the screen
-if(root.classList.contains("anim")){
-  const track=$(".track"),first=track.querySelector("ul");
-  const build=()=>{
-    track.querySelectorAll("ul+ul").forEach(u=>u.remove());
-    const w=first.getBoundingClientRect().width;if(!w)return;
-    for(let total=w;total<innerWidth+w;total+=w){const c=first.cloneNode(true);c.setAttribute("aria-hidden","true");track.appendChild(c)}
-    track.style.setProperty("--w",w+"px");track.style.setProperty("--dur",(w/55)+"s");
-  };
-  build();
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(build);
-  let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(build,200)});
+// Keep the skills ticker to two identical groups for a seamless loop.
+{
+  const ticker=$(".skills-strip .track"),first=ticker&&ticker.querySelector("ul");
+  if(ticker&&first){
+    const build=()=>{
+      ticker.querySelectorAll("ul+ul").forEach(u=>u.remove());
+      const width=first.getBoundingClientRect().width;
+      if(!width)return;
+      const clone=first.cloneNode(true);
+      clone.setAttribute("aria-hidden","true");
+      clone.querySelectorAll("a,button,[tabindex]").forEach(el=>el.setAttribute("tabindex","-1"));
+      ticker.appendChild(clone);
+      ticker.style.setProperty("--ticker-duration",Math.max(28,width/42)+"s");
+    };
+    build();
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(build);
+    let resizeTimer;
+    addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(build,180)});
+  }
 }
 
 if(!("IntersectionObserver" in window))return;
