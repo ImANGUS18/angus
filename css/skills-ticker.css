@@ -1,0 +1,73 @@
+/* Infinite diagonal skills ticker */
+.skills-strip.marq{
+  position:relative;
+  z-index:2;
+  width:calc(100% + 4rem);
+  margin:clamp(18px,3vw,34px) -2rem clamp(34px,5vw,54px);
+  padding:18px 0;
+  overflow:hidden;
+  border:0;
+  background:var(--text);
+  color:var(--bg);
+  transform:rotate(-1.35deg);
+  transform-origin:center;
+  clip-path:inset(-2px 0 -2px 0);
+}
+.skills-strip .track{
+  display:flex!important;
+  flex-wrap:nowrap!important;
+  align-items:center;
+  width:max-content;
+  max-width:none;
+  gap:0;
+  animation:skillsTicker var(--ticker-duration,48s) linear infinite!important;
+  will-change:transform;
+}
+.skills-strip .track ul,
+.skills-strip .track ul+ul{
+  display:flex!important;
+  flex:0 0 auto;
+  flex-wrap:nowrap!important;
+  align-items:center;
+  justify-content:flex-start;
+  gap:0;
+  width:max-content;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.skills-strip .track li{
+  display:flex;
+  flex:0 0 auto;
+  align-items:center;
+  white-space:nowrap;
+  padding:0;
+  color:var(--bg);
+  font:700 clamp(.95rem,1.25vw,1.12rem)/1.2 var(--font-display,"Bricolage Grotesque",sans-serif);
+  letter-spacing:-.025em;
+}
+.skills-strip .track li::after{
+  content:"";
+  display:block;
+  flex:0 0 7px;
+  width:7px;
+  height:7px;
+  margin:0 clamp(18px,2.2vw,30px);
+  border-radius:1px;
+  background:var(--accent);
+  transform:rotate(45deg);
+}
+@keyframes skillsTicker{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(-50%,0,0)}
+}
+.skills-strip:hover .track{animation-play-state:paused!important}
+@media(max-width:620px){
+  .skills-strip.marq{width:calc(100% + 2rem);margin:18px -1rem 34px;padding:16px 0;transform:rotate(-1deg)}
+  .skills-strip .track li{font-size:.94rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .skills-strip.marq{overflow-x:auto;transform:none}
+  .skills-strip .track{animation:none!important;transform:none!important}
+  .skills-strip .track ul+ul{display:none!important}
+}
