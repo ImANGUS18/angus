@@ -1,0 +1,64 @@
+/* A more intentional editorial type system: expressive headlines, quiet readable body. */
+:root{
+  --font-display:"Fraunces", Georgia, serif;
+  --font-body:"DM Sans", Arial, sans-serif;
+}
+html{font-synthesis:none}
+body,button,input,select,textarea{
+  font-family:var(--font-body);
+  font-optical-sizing:auto;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,.katana-caption h2,#work .row h3,.about h2,.codewrap h2,
+.system-card h3,.plan h3,.r.big p,#certificates .cert-info h3{
+  font-family:var(--font-display);
+  font-optical-sizing:auto;
+  font-weight:600;
+  letter-spacing:-.045em;
+  text-wrap:balance;
+}
+.hero h1{
+  font-family:var(--font-display);
+  font-size:clamp(4.35rem,8.25vw,8.25rem);
+  font-weight:700;
+  line-height:.86;
+  letter-spacing:-.075em;
+  max-width:8.7ch;
+  text-wrap:pretty;
+}
+.hero h1 em{
+  font-style:italic;
+  font-weight:600;
+}
+.head h2,.about h2,.codewrap h2{
+  font-size:clamp(2.8rem,5.4vw,5.35rem);
+  line-height:.96;
+  letter-spacing:-.055em;
+}
+#work .row h3{
+  font-size:clamp(2.35rem,4vw,4.15rem);
+  line-height:.98;
+  letter-spacing:-.05em;
+}
+.system-card h3,.plan h3{
+  letter-spacing:-.035em;
+}
+.brand{
+  font-family:var(--font-display);
+  font-weight:600;
+  letter-spacing:-.035em;
+}
+nav a,.eyebrow,.status-line,.langs,.instrument-top,.instrument-heading,
+.metric-label,.system-index,.tech-line,label,summary,.btn{
+  font-family:var(--font-body);
+}
+p{
+  text-wrap:pretty;
+}
+@media(max-width:900px){
+  .hero h1{font-size:clamp(4.25rem,12.5vw,7rem);max-width:9ch}
+}
+@media(max-width:620px){
+  .hero h1{font-size:clamp(3.8rem,15.5vw,5.65rem);max-width:8.8ch;line-height:.88}
+  .head h2,.about h2,.codewrap h2{font-size:clamp(2.65rem,12vw,4.25rem)}
+}
